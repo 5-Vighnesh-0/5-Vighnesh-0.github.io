@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<!-- Link previews: if the site moves to another address, change the two URLs below. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vighnesh Nair | Software Engineer">
+<meta property="og:description" content="AI agents and network security tools, tested against real benchmarks. M.Eng. at Virginia Tech, open to software engineering roles.">
+<meta property="og:url" content="https://5-vighnesh-0.github.io/">
+<meta property="og:image" content="https://5-vighnesh-0.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Vighnesh Nair | Software Engineer</title>
+<meta name="description" content="Vighnesh Nair, M.Eng. student in Computer Science and Applications at Virginia Tech. AI agents, network security and well-tested systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts: Big Shoulders for display, Public Sans for text. Swap here and in --display / --text. -->
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Colors: change the palette here. */
+  :root {
+    --bg: #0a0a0b; --surface: #151517; --surface-2: #1d1d20;
+    --ink: #efeeea; --ink-soft: #a9a59f;
+    --accent: #ff5b1f; --accent-ink: #140803; --field: #8f2c0b;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --text: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+    --code: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; /* taste-skill-ignore: real code blocks only */
+    --small: clamp(.875rem, .85rem + .1vw, .9375rem);
+    --body: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+    --lead: clamp(1.375rem, 1.15rem + .8vw, 1.875rem);
+    --head: clamp(3rem, 1.6rem + 5vw, 6rem);
+    --gutter: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); font: 400 var(--body)/1.55 var(--text); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; overflow-x: clip; }
+  h1, h2, h3 { margin: 0; font: 800 var(--head)/.9 var(--display); letter-spacing: -.005em; text-transform: uppercase; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 6px var(--bg); }
+  .cta :focus-visible { outline-color: #fff; box-shadow: none; }
+  [id] { scroll-margin-top: 88px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+  .soft { color: var(--ink-soft); }
+  .lead { font-size: var(--lead); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+
+  /* Buttons: one flat, fully round shape. Solid ink by default, orange for the main action, white on photos. */
+  .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font: 600 var(--small)/1 var(--text); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background-color .25s ease, transform .2s ease; }
+  .pill i { font-style: normal; display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .pill:hover { background: #fff; }
+  .pill:hover i { transform: translateX(4px); }
+  .pill:hover i.up { transform: translate(3px, -3px); }
+  .pill:hover i.down { transform: translateY(3px); }
+  .pill:active { transform: scale(.97); }
+  .pill.hot { background: var(--accent); }
+  .pill.hot:hover { background: #ff7a45; }
+  .pill[aria-disabled="true"] { cursor: progress; transform: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .actions .link, .links .link { padding: 10px 0; }
+  p, dd, .facts span, figcaption { text-wrap: pretty; }
+  .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: rgba(239, 238, 234, .3); transition: text-decoration-color .2s, color .2s; }
+  .link:hover { text-decoration-color: var(--accent); color: #fff; }
+
+  /* Nav: a plain bar. */
+  .top { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter))); transition: background-color .3s; }
+  .top.solid { background: var(--bg); }
+  .top .mark { font: 800 1.6rem/1 var(--display); text-transform: uppercase; text-decoration: none; }
+  .top nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px); }
+  .top nav > a:not(.pill) { text-decoration: none; font-size: var(--small); font-weight: 600; }
+  .top nav > a:not(.pill):hover { color: var(--accent); }
+
+  /* Hero: the photo fills it; a neutral scrim sits only under the name. */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 110px 0 44px; overflow: hidden; isolation: isolate; }
+  .portrait { position: absolute; z-index: -1; inset: -10% 0 10% 0; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 30%; }
+  .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 38%, rgba(10, 10, 11, .6) 60%, var(--bg) 94%); } /* taste-skill-ignore: neutral scrim over the photo */
+  .hero-grid { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 var(--gutter); }
+  .hero h1 { font-size: clamp(4.4rem, 14vw, 14rem); line-height: .82; letter-spacing: -.01em; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .04em; }
+  .hero h1 .c { display: inline-block; }
+  .hero-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 36px; }
+  .hero-sub p { max-width: 40ch; font-size: var(--lead); line-height: 1.3; font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 56px); margin-top: clamp(32px, 6vh, 56px); }
+  .facts b { display: block; font-weight: 600; }
+  .facts span { display: block; margin-top: .3rem; color: var(--ink-soft); font-size: var(--small); line-height: 1.5; max-width: 36ch; }
+
+  /* Proof strip */
+  .proof { background: var(--surface); padding: clamp(56px, 9vh, 88px) 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; }
+  .stats div { display: flex; flex-direction: column; }
+  .stats dd, .metrics dd { margin: 0; font: 800 clamp(3.4rem, 2rem + 4vw, 6rem)/.85 var(--display); font-variant-numeric: tabular-nums; }
+  .stats dd sup { color: var(--accent); font-size: .5em; vertical-align: top; margin-left: 2px; }
+  .stats dt, .metrics dt { order: 2; margin-top: .7rem; font-size: var(--small); line-height: 1.45; max-width: 26ch; }
+
+  section { padding: clamp(80px, 12vh, 150px) 0; }
+
+  /* About */
+  .about .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vh, 56px) clamp(32px, 6vw, 96px); align-items: start; }
+  .about h2 { grid-column: 1 / -1; }
+  .about .lead { max-width: 32ch; }
+  .about .body { margin-top: 1.4rem; max-width: 60ch; }
+  .about .actions { margin-top: 2.2rem; }
+
+  /* Work */
+  .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(48px, 8vh, 88px); }
+  .sec-head p { max-width: 38ch; }
+  .case { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .case.flip { grid-template-columns: 6fr 6fr; }
+  .case h3 { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.2rem); }
+  .case.flip .case-copy { order: 2; }
+  .case-copy > p { margin-top: 1.2rem; max-width: 46ch; }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 2.2rem 0 0; }
+  .metrics div { display: flex; flex-direction: column; }
+  .metrics dd sup, .metrics dd small { color: var(--accent); font-size: .5em; vertical-align: top; margin-left: 2px; }
+  .metrics dd { color: var(--ink); font-size: clamp(2.8rem, 1.8rem + 2.6vw, 4.2rem); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 2.2rem; }
+  .caption { margin-top: 12px; font-size: var(--small); color: var(--ink-soft); }
+
+  /* Interface fragments: the product's own chrome lives inside [data-ui]. */
+  [data-ui] { background: var(--surface); border-radius: 18px; overflow: hidden; }
+  .ui-bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--surface-2); color: var(--ink-soft); font-size: var(--small); }
+  pre.code { margin: 0; padding: 14px 0; overflow-x: auto; font: 14px/1.65 var(--code); color: #d9d6d0; }
+  pre.code .ln { display: grid; grid-template-columns: 3.2em 1.4em 1fr; padding-right: 16px; }
+  pre.code .n, pre.code .s { color: #938e87; }
+  pre.code .n { text-align: right; padding-right: .9em; }
+  pre.code .del { background: rgba(255, 90, 90, .12); color: #ffb9b9; }
+  pre.code .add { background: rgba(80, 220, 140, .1); color: #b9f3d0; }
+  pre.code .del .s, pre.code .add .s { color: inherit; }
+  .review { margin: 0 16px 16px; padding: 16px 18px; background: var(--surface-2); border-radius: 12px; }
+  .review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 600; }
+  .chip { padding: 3px 11px; border-radius: 999px; background: rgba(239, 238, 234, .08); font-size: var(--small); font-weight: 600; }
+  .chip.hot { background: rgba(255, 91, 31, .18); color: #ffb391; }
+  pre.code.trace { padding: 0 0 16px; color: var(--ink-soft); font-size: 13px; }
+  pre.code.trace .n { color: var(--accent); }
+
+  /* The live thing: a 3D flow graph that catches a port scan. */
+  .net { position: relative; }
+  .net canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
+  .net-read { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 16px 18px 18px; }
+  .meter { flex: 1 1 220px; }
+  .meter b { font-variant-numeric: tabular-nums; }
+  .meter-track { height: 6px; margin-top: 8px; border-radius: 6px; background: rgba(239, 238, 234, .1); overflow: hidden; }
+  .meter-fill { height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
+  .alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; border-radius: 12px; background: rgba(255, 91, 31, .14); }
+  .alert:not(.on) { visibility: hidden; }
+  .nowrap { white-space: nowrap; }
+  .pill[aria-disabled="true"], .pill[aria-disabled="true"]:hover { background: var(--surface-2); color: var(--ink-soft); }
+  .pill[aria-disabled="true"] i { display: none; }
+  .alert.on { animation: rise .4s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  .alert strong { font-weight: 600; }
+
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(80px, 12vh, 150px); }
+  .more img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+  .more h3 { margin-top: 1.6rem; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); }
+  .more p { margin-top: .9rem; max-width: 52ch; }
+  .more .soft { font-size: var(--small); margin-top: .9rem; }
+
+  /* Experience */
+  .xp { background: var(--surface); }
+  .xp-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .tl { position: relative; }
+  .tl-track, .tl-fill { position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px; background: rgba(239, 238, 234, .12); }
+  .tl-fill { background: var(--accent); transform-origin: top; }
+  .timeline { margin: 0; padding: 0 0 0 44px; list-style: none; display: grid; gap: 48px; }
+  .timeline li { position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -44px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+  .when { font-size: var(--small); color: var(--ink-soft); }
+  .timeline h3 { margin-top: .3rem; font: 600 var(--lead)/1.25 var(--text); text-transform: none; letter-spacing: -.01em; }
+  .timeline p { margin-top: .5rem; max-width: 62ch; }
+  .campus { margin: 0; }
+  .campus img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 40%; border-radius: 18px; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; margin: 0; }
+  .skills dt { margin-bottom: .6rem; font-weight: 600; }
+  .skills dd { margin: 0; line-height: 1.8; }
+
+  /* Contact: the photo is the field; a neutral scrim sits under the words. */
+  .close { padding-bottom: 0; }
+  .cta { position: relative; overflow: hidden; padding: clamp(44px, 7vw, 104px) clamp(24px, 5vw, 80px); border-radius: 28px; background: var(--field); color: #fff; }
+  .cta-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
+  .cta::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .2) 55%, transparent); } /* taste-skill-ignore: neutral scrim over the photo */
+  .cta > :not(.cta-img) { position: relative; z-index: 2; max-width: 54%; }
+  .cta p { margin-top: 1.2rem; max-width: 40ch; }
+  .email { display: inline-block; margin-top: 2rem; font: 800 clamp(2rem, 1.1rem + 3vw, 3.8rem)/1 var(--display); text-decoration-thickness: 3px; text-decoration-color: rgba(255, 255, 255, .45); overflow-wrap: anywhere; transition: text-decoration-color .2s; }
+  .email:hover { text-decoration-color: #fff; }
+  .cta .links { margin-top: 2.2rem; }
+  .cta .pill { background: #fff; }
+  .cta .pill:hover { background: var(--ink); }
+  .cta .link { color: #fff; text-decoration-color: rgba(255, 255, 255, .5); }
+  .foot { padding: clamp(64px, 10vh, 120px) 0 28px; }
+  .foot .name { font: 800 clamp(3.2rem, 13vw, 13rem)/.86 var(--display); white-space: nowrap; text-transform: uppercase; letter-spacing: -.01em; }
+  .foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 28px; font-size: var(--small); color: var(--ink-soft); }
+  .foot .row a { color: var(--ink); }
+
+  @media (min-width: 900px) and (max-height: 840px) {
+    .portrait { inset: -8% 0 8% 0; }
+    .hero h1 { font-size: min(14vw, 23vh); }
+    .hero-sub { margin-top: 24px; }
+    .facts { margin-top: 28px; }
+  }
+  @media (max-width: 899px) {
+    section { padding: 88px 0; }
+    .more { margin-top: 88px; }
+    .top nav > a:not(.pill):not([href="#work"]) { display: none; }
+    .hero { justify-content: flex-start; padding-top: 88px; }
+    .portrait { position: relative; inset: auto; height: 56svh; margin: 0 0 -14svh; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } /* taste-skill-ignore: fades the phone photo into the page */
+    .facts { grid-template-columns: 1fr; gap: 16px; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+    .about .wrap, .case, .case.flip, .more, .xp-grid { grid-template-columns: 1fr; }
+    .case.flip .case-copy { order: 0; }
+    .campus img { aspect-ratio: 16 / 10; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .cta-img { position: static; height: auto; aspect-ratio: 16 / 10; margin-bottom: 28px; border-radius: 18px; object-position: 75% 30%; }
+    .cta::before { display: none; }
+    .cta > :not(.cta-img) { max-width: none; }
+  }
+  @media (max-width: 520px) {
+    .top { gap: 12px; }
+    .top .mark { font-size: 1.3rem; white-space: nowrap; }
+    .top nav { gap: 14px; }
+    .top .pill { min-height: 40px; padding: 0 16px; white-space: nowrap; }
+    .top .pill i { display: none; }
+    .skills { grid-template-columns: 1fr; }
+    pre.code { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pill, .pill i, .alert, .meter-fill { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<!-- Content: edit the text directly in the HTML below. -->
+<header class="top" id="topbar">
+  <a class="mark" href="#top">Vighnesh Nair</a>
+  <nav aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="resume.pdf">Résumé</a>
+    <a class="pill" href="#contact">Get in touch <i aria-hidden="true">→</i></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <!-- Photo: replace me.jpg (hero) and me-contact.jpg (contact card) next to this file. -->
+    <div class="portrait" id="portrait">
+      <img src="me.jpg" alt="Vighnesh Nair in a beige blazer, lit warm against a dark background" fetchpriority="high" width="1024" height="572">
+    </div>
+    <div class="hero-grid">
+      <h1 id="name">Vighnesh Nair</h1>
+      <div class="hero-sub">
+        <p>Software engineer building AI agents and network security tools, tested against real benchmarks.</p>
+        <div class="actions">
+          <a class="pill hot" href="mailto:vighneshnair@vt.edu">Email me <i aria-hidden="true">→</i></a>
+          <a class="pill" href="resume.pdf">Résumé <i class="down" aria-hidden="true">↓</i></a>
+          <a class="link" href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a>
+          <a class="link" href="https://github.com/5-Vighnesh-0">GitHub</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>M.Eng. at Virginia Tech</b><span>Computer Science and Applications at the Innovation Campus in Alexandria, 2026 to present.</span></div>
+        <div><b>AI agents</b><span>DiffMate reviews pull requests with an LLM agent, tested on a 60-PR benchmark with 12 held back for scoring.</span></div>
+        <div><b>Network security</b><span>Intrusion detection with machine learning and graph neural networks, plus email authentication tooling.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="Results" style="padding:clamp(56px, 9vh, 88px) 0">
+    <div class="wrap">
+      <dl class="stats">
+        <div><dt>pull requests in DiffMate's benchmark, from 10 open-source projects</dt><dd><span data-count="60">60</span></dd></div>
+        <div><dt>backend tests running in CI on every DiffMate change</dt><dd><span data-count="241">241</span></dd></div>
+        <div><dt>median time for SentinelStream to score one network flow</dt><dd><span data-count="4">4</span><sup>ms</sup></dd></div>
+        <div><dt>internships in data analysis and data science</dt><dd><span data-count="2">2</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="h-about">
+    <div class="wrap">
+      <h2 id="h-about" class="reveal">Measured, then shipped</h2>
+      <p class="lead">I study at Virginia Tech and build AI agents, network security tools and full-stack apps.</p>
+      <div>
+        <p class="body" style="margin-top:0">Before that I did internships in data analysis and data science, building dashboards and predictive models. Now I'm looking for a software engineering role where I can build practical, well-tested systems.</p>
+        <div class="actions"><a class="pill" href="#work">See the work <i class="down" aria-hidden="true">↓</i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="h-work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-work" class="reveal">Selected work</h2>
+        <p>The first two are measured on data they never trained on. The other two are in progress or built as a team.</p>
+      </div>
+
+      <article class="case" id="diffmate" aria-labelledby="h-diffmate">
+        <div class="case-copy">
+          <h3 id="h-diffmate">DiffMate</h3>
+          <p>A live GitHub App that reviews pull requests with an LLM agent and leaves at most five inline comments, only where it finds a likely bug or security problem. It runs around the clock.</p>
+          <dl class="metrics">
+            <div><dt>precision on 12 held-out PRs: every comment it posted was right</dt><dd><span data-count="100">100</span><sup>%</sup></dd></div>
+            <div><dt>recall on held-out PRs (linters alone: 10%)</dt><dd><span data-count="60">60</span><sup>%</sup></dd></div>
+            <div><dt>planted prompt-injection attacks resisted</dt><dd><span data-count="8">8</span><sup>/8</sup></dd></div>
+            <div><dt>monthly cost to run it, on free tiers</dt><dd><sup style="margin:0 2px 0 0">$</sup>0</dd></div>
+          </dl>
+          <div class="links"><a class="pill" href="https://diffmate-kgzb.onrender.com">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/diffmate">Source code</a></div>
+        </div>
+        <figure style="margin:0">
+          <div data-ui role="img" aria-label="DiffMate reviewing a change to stats.py: the loop now starts at index 1, and DiffMate flags line 8 as a high-severity bug.">
+            <div class="ui-bar"><span>stats.py</span><span>pull request diff</span></div>
+<pre class="code" aria-hidden="true"><code><span class="ln"><span class="n">4</span><span class="s"> </span>def average(values):</span><span class="ln"><span class="n">5</span><span class="s"> </span>    if not values:</span><span class="ln"><span class="n">6</span><span class="s"> </span>        return 0.0</span><span class="ln"><span class="n">7</span><span class="s"> </span>    total = 0</span><span class="ln del"><span class="n"></span><span class="s">-</span>    for v in values:</span><span class="ln del"><span class="n"></span><span class="s">-</span>        total += v</span><span class="ln add"><span class="n">8</span><span class="s">+</span>    for i in range(1, len(values)):</span><span class="ln add"><span class="n">9</span><span class="s">+</span>        total += values[i]</span><span class="ln"><span class="n">10</span><span class="s"> </span>    return total / len(values)</span></code></pre>
+            <div class="review" aria-hidden="true">
+              <div class="review-head">DiffMate <span class="chip">line 8</span><span class="chip hot">bug, high</span></div>
+              The average function starts summing from index 1 instead of index 0, skipping the first element and resulting in an incorrect calculation.
+            </div>
+<pre class="code trace" aria-hidden="true"><code><span class="ln"><span class="n">&gt;</span><span class="s"></span>read_file("stats.py")</span><span class="ln"><span class="n">&gt;</span><span class="s"></span>list_related_tests("stats.py")</span><span class="ln"><span class="n">&gt;</span><span class="s"></span>submit_findings(1 finding)</span></code></pre>
+          </div>
+          <figcaption class="caption">A real recorded review from 2026-10-21: 3 model requests, 11.9 seconds.</figcaption>
+        </figure>
+      </article>
+
+
+      <article class="case flip" id="sentinel" style="margin-top:clamp(96px, 14vh, 160px)" aria-labelledby="h-sentinel">
+        <div class="case-copy">
+          <h3 id="h-sentinel">SentinelStream</h3>
+          <p>Real-time network intrusion detection on a single laptop CPU. It captures live traffic or reads a PCAP, groups packets into flows, scores each flow with a Random Forest and an Isolation Forest, and streams alerts to a React dashboard over WebSocket.</p>
+          <dl class="metrics">
+            <div><dt>F1 score for spotting attacks in unseen CICIDS2017 traffic</dt><dd data-count="0.96">0.96</dd></div>
+            <div><dt>PR-AUC: how well it ranks attacks above normal traffic</dt><dd data-count="0.99">0.99</dd></div>
+            <div><dt>distinct targets in 10 seconds that trip the port-scan rule</dt><dd><span data-count="20">20</span></dd></div>
+            <div><dt>laptop CPU is all it needs: no cloud, paid APIs or GPU</dt><dd>1</dd></div>
+          </dl>
+          <div class="links"><a class="link" href="https://github.com/5-Vighnesh-0/sentinalstream">Source code</a></div>
+        </div>
+        <figure style="margin:0">
+          <div data-ui class="net" id="net">
+            <div class="ui-bar"><span>Flow graph</span><span>drag to turn it</span></div>
+            <canvas id="net-canvas" aria-label="3D graph of hosts and network flows. Run a port scan to watch one source probe many targets until the rule raises an alert." role="img"></canvas>
+            <div class="net-read">
+              <div class="meter"><span>Targets hit by one source in 10 s</span> <b class="nowrap"><span id="net-count">0</span> of 20</b>
+                <div class="meter-track"><div class="meter-fill" id="net-fill"></div></div>
+              </div>
+              <button class="pill hot" id="net-run" type="button">Run a port scan <i aria-hidden="true">▶</i></button>
+              <p class="sr" id="net-status" role="status"></p>
+              <div class="alert" id="net-alert" aria-hidden="true"><span class="chip hot">High</span><strong>PortScan</strong><span class="chip">Port-scan rule</span></div>
+            </div>
+          </div>
+          <figcaption class="caption">How the port-scan rule works: one source touching 20 or more distinct host and port pairs within 10 seconds raises one alert per burst.</figcaption>
+        </figure>
+      </article>
+
+      <div class="more">
+        <article>
+          <img src="assets/gen-envelope.jpg" alt="A sealed envelope with an orange wax seal on a dark table" width="1400" height="1050" loading="lazy">
+          <h3>MailGuard Pro</h3>
+          <p>An email security tool that checks a domain's DNS, DKIM, DMARC and MTA-STS setup, flags misconfigurations in one report, and simulates the impact of DMARC policy changes before they are deployed.</p>
+          <p class="soft">In progress, 2026. Python, DNS.</p>
+        </article>
+        <article>
+          <img src="assets/gen-graph.jpg" alt="A sculpture of brass spheres joined by thin wires, forming a graph, one node glowing orange" width="1400" height="1050" loading="lazy">
+          <h3>GNN intrusion detection</h3>
+          <p>Models traffic as a graph, with hosts as nodes and flows as edges. Implemented E-GraphSAGE with an attention-based aggregation extension, evaluated across NF-UNSW-NB15-v2 and NF-CSE-CIC-IDS2018-v2, and added an LLM layer that explains alerts in plain language.</p>
+          <p class="soft">Four-person team, 2026. Python, GNNs, LLMs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="xp" id="experience" aria-labelledby="h-exp">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-exp" class="reveal">Education and work</h2><p>Two degrees and two internships, newest first.</p></div>
+      <div class="xp-grid">
+        <div class="tl"><span class="tl-track" aria-hidden="true"></span><span class="tl-fill" aria-hidden="true"></span>
+          <ol class="timeline">
+            <li><span class="when">2026 to present, Virginia Tech Innovation Campus, Alexandria</span><h3>M.Eng., Computer Science and Applications</h3></li>
+            <li><span class="when">Nov 2021 to Jun 2025, New Horizon College of Engineering</span><h3>B.E., Computer Science and Engineering</h3></li>
+            <li><span class="when">Feb 2025 to Apr 2025, Spectra Assistive Technologies</span><h3>Data Analyst Intern</h3>
+              <p>Collected and cleaned data for Super Mouse, an assistive input device for people with physical disabilities, and built Tableau and Power BI dashboards so non-technical stakeholders could read trends quickly.</p></li>
+            <li><span class="when">Sep 2023 to Oct 2023, Lakshya Space</span><h3>Data Science Intern</h3>
+              <p>Built predictive models that forecast engine pressure data and evaluated their accuracy, using Python, Pandas, NumPy, Matplotlib and Keras.</p></li>
+          </ol>
+        </div>
+        <figure class="campus">
+          <img src="assets/innovation-campus.jpg" alt="The Virginia Tech Innovation Campus Academic Building in Alexandria, a glass tower with gold fins, framed by autumn trees" width="1274" height="643" loading="lazy">
+          <figcaption class="caption">The Innovation Campus Academic Building in Alexandria, where I study.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-skills">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-skills" class="reveal">Skills</h2><p>Certifications: Google Cybersecurity, Meta Data Analyst, Google AI Essentials.</p></div>
+      <dl class="skills">
+        <div><dt>Programming languages</dt><dd>Python, TypeScript, JavaScript, SQL, Bash, Java, C, C++, HTML, CSS</dd></div>
+        <div><dt>Spoken languages</dt><dd>English, Malayalam, Japanese</dd></div>
+        <div><dt>Security and networking</dt><dd>Application security, network security, intrusion detection, DNS, DKIM, DMARC, MTA-STS</dd></div>
+        <div><dt>Machine learning</dt><dd>LLM agents and tool calling, LLM evaluation, graph neural networks, predictive modeling, Pandas, NumPy, Keras</dd></div>
+        <div><dt>Frameworks and tools</dt><dd>FastAPI, SQLAlchemy, React, Vite, Docker, GitHub Actions, pytest, Vitest, Linux</dd></div>
+        <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB, Redis</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close" id="contact" aria-labelledby="h-contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <img class="cta-img" src="me-contact.jpg" alt="" width="1024" height="572" loading="lazy">
+        <h2 id="h-contact">Open to SWE roles</h2>
+        <p>I'm looking for a software engineering role. Email is the fastest way to reach me.</p>
+        <a class="email" href="mailto:vighneshnair@vt.edu">vighneshnair@vt.edu</a>
+        <div class="links">
+          <button class="pill" type="button" id="copy-email" data-email="vighneshnair@vt.edu">Copy email</button>
+          <a class="link" href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a>
+          <a class="link" href="https://github.com/5-Vighnesh-0">GitHub</a>
+          <a class="link" href="resume.pdf">Résumé (PDF)</a>
+        </div>
+      </div>
+      <footer class="foot" role="contentinfo">
+        <p class="name" aria-hidden="true">Vighnesh Nair</p>
+        <div class="row">
+          <span>Vighnesh Nair, Alexandria, VA, 2026</span>
+          <span><a href="resume.pdf">Résumé</a> &nbsp; <a href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a> &nbsp; <a href="#top">Back to top</a></span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar = $('#topbar');
+const copyBtn = $('#copy-email');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(copyBtn.dataset.email); copyBtn.textContent = 'Copied'; }
+  catch { location.href = 'mailto:' + copyBtn.dataset.email; return; }
+  setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 1800);
+});
+const solid = () => bar.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', solid, { passive: true }); solid();
+
+// ---- The flow graph (three.js). Mirrors SentinelStream's scan rule: 20 distinct (host, port) targets in 10 s. ----
+(function net() {
+  const canvas = $('#net-canvas'), countEl = $('#net-count'), fillEl = $('#net-fill'), alertEl = $('#net-alert'), runBtn = $('#net-run');
+  const NEED = 20;
+  let count = 0, scanning = false;
+  const statusEl = $('#net-status');
+  const setCount = n => { count = n; countEl.textContent = Math.min(n, NEED); fillEl.style.width = Math.min(n / NEED, 1) * 100 + '%'; };
+  let renderer = null;
+  try { if (window.THREE) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { renderer = null; }
+  if (!renderer) { // no WebGL or no three.js: the readout and button still tell the story
+    canvas.remove();
+    runBtn.addEventListener('click', () => { setCount(NEED); alertEl.classList.add('on'); statusEl.textContent = 'High severity PortScan alert raised by the port-scan rule.'; });
+    return;
+  }
+  const C = { ink: 0xefeeea, soft: 0x8a857e, line: 0x4a4743, accent: 0xff5b1f };
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 4 / 3, .1, 100);
+  camera.position.set(0, .9, 10); camera.lookAt(0, 0, 0);
+  const world = new THREE.Group(); scene.add(world);
+  const sphere = new THREE.SphereGeometry(1, 24, 16);
+  const mat = c => new THREE.MeshBasicMaterial({ color: c });
+  const node = (r, c, p) => { const m = new THREE.Mesh(sphere, mat(c)); m.scale.setScalar(r); m.position.copy(p); world.add(m); return m; };
+
+  const hub = node(.42, C.ink, new THREE.Vector3(0, 0, 0));
+  const hosts = [];
+  for (let i = 0; i < 14; i++) { // hosts spread on a loose shell around the switch
+    const a = i / 14 * Math.PI * 2, y = Math.sin(i * 2.3) * 1.5;
+    hosts.push(node(.22, C.soft, new THREE.Vector3(Math.cos(a) * 3.4, y, Math.sin(a) * 3.4)));
+  }
+  const attacker = node(.32, C.ink, new THREE.Vector3(-2.4, 2.1, 1.6));
+  const lineGeo = pts => new THREE.BufferGeometry().setFromPoints(pts);
+  const linkMat = new THREE.LineBasicMaterial({ color: C.line });
+  for (const h of hosts) world.add(new THREE.Line(lineGeo([hub.position, h.position]), linkMat));
+  world.add(new THREE.Line(lineGeo([hub.position, attacker.position]), linkMat));
+
+  // Packets travel along edges: benign ones host <-> switch, probes attacker -> host.
+  const packets = [];
+  const packetGeo = new THREE.SphereGeometry(.09, 10, 8);
+  const send = (from, to, color, speed) => { const m = new THREE.Mesh(packetGeo, mat(color)); world.add(m); packets.push({ m, from: from.clone(), to: to.clone(), t: 0, speed }); };
+  const probes = [];
+  const probe = h => {
+    send(attacker.position, h.position, C.accent, 2.2);
+    const l = new THREE.Line(lineGeo([attacker.position, h.position]), new THREE.LineBasicMaterial({ color: C.accent, transparent: true, opacity: .85 }));
+    world.add(l); probes.push(l);
+  };
+
+  let w = 0, h = 0;
+  function size() {
+    const r = canvas.getBoundingClientRect(); if (r.width === w && r.height === h) return;
+    w = r.width; h = r.height;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+
+  // Drag to turn; otherwise it turns slowly by itself.
+  let rotY = .4, rotX = 0, vel = .12, drag = null;
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; rotY = drag.ry + (e.clientX - drag.x) * .01; rotX = Math.max(-.6, Math.min(.6, drag.rx + (e.clientY - drag.y) * .006)); if (reduced) draw(); });
+  const endDrag = () => { drag = null; canvas.style.cursor = ''; };
+  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
+
+  function clearScan() { for (const l of probes) world.remove(l); probes.length = 0; attacker.material.color.setHex(C.ink); alertEl.classList.remove('on'); statusEl.textContent = ''; setCount(0); }
+  function alarm() { attacker.material.color.setHex(C.accent); alertEl.classList.add('on'); statusEl.textContent = 'High severity PortScan alert raised by the port-scan rule.'; }
+  const targets = () => hosts.flatMap((hh, i) => [hh, hh]).sort(() => Math.random() - .5); // two ports per host
+  function runScan() {
+    if (scanning) return;
+    clearScan();
+    if (reduced) { targets().slice(0, NEED).forEach(probe); for (const p of packets) world.remove(p.m); packets.length = 0; setCount(NEED); alarm(); runBtn.firstChild.textContent = 'Run it again '; draw(); return; }
+    scanning = true; runBtn.setAttribute('aria-disabled', 'true'); runBtn.firstChild.textContent = 'Scanning ';
+    const list = targets(); let i = 0;
+    const tick = () => {
+      if (i >= list.length) { scanning = false; runBtn.removeAttribute('aria-disabled'); runBtn.firstChild.textContent = 'Run it again '; return; }
+      probe(list[i]); i++; setCount(i); if (i === NEED) alarm();
+      setTimeout(tick, 150);
+    };
+    tick();
+  }
+  runBtn.addEventListener('click', runScan);
+
+  let last = 0, raf = 0, visible = false, benign = 0;
+  function draw() { size(); world.rotation.set(rotX, rotY, 0); renderer.render(scene, camera); }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (!drag) rotY += vel * dt;
+    benign += dt; if (benign > .35) { benign = 0; const hh = hosts[Math.random() * hosts.length | 0]; Math.random() < .5 ? send(hh.position, hub.position, C.ink, .9) : send(hub.position, hh.position, C.ink, .9); }
+    for (let k = packets.length - 1; k >= 0; k--) {
+      const p = packets[k]; p.t += dt * p.speed / p.from.distanceTo(p.to) * 3;
+      if (p.t >= 1) { world.remove(p.m); packets.splice(k, 1); continue; }
+      p.m.position.lerpVectors(p.from, p.to, p.t);
+    }
+    draw();
+  }
+  const start = () => { if (!raf && visible && !document.hidden && !reduced) { last = 0; raf = requestAnimationFrame(frame); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  let autoRan = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting; visible ? start() : stop();
+    if (visible && !autoRan && e.intersectionRatio > .5) { autoRan = true; setTimeout(runScan, 700); }
+  }, { threshold: [0, .55] }).observe(canvas);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  addEventListener('resize', () => { w = 0; draw(); });
+  draw();
+})();
+
+// ---- Scroll choreography (GSAP). Skipped for reduced motion or if the CDN is unreachable, so all content stays visible. ----
+if (window.gsap && window.ScrollTrigger && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: 'expo.out', duration: 1.1 }); // one easing family everywhere, so motion feels like one hand
+
+  // Hero: the name rises out of its own baseline, then the rest settles in.
+  const name = $('#name'), text = name.textContent;
+  name.setAttribute('aria-label', text);
+  name.innerHTML = text.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c">${c}</span>`).join('')}</span>`).join(' ');
+  gsap.timeline({ delay: .1 })
+    .from('#portrait', { opacity: 0, scale: 1.08, duration: 2, ease: 'power2.out' })
+    .from('#name .c', { yPercent: 108, duration: 1.2, stagger: .03 }, .2)
+    .from('.hero-sub > *, .facts > div', { opacity: 0, y: 24, stagger: .07 }, .7);
+  gsap.to('#portrait', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-grid', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // Numbers count up once, from 0 to the real value already in the HTML.
+  $$('[data-count]').forEach(el => {
+    const end = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, suf = el.dataset.suffix || '', o = { v: 0 };
+    el.insertAdjacentHTML('afterend', `<span class="sr">${el.textContent}</span>`); el.setAttribute('aria-hidden', 'true');
+    el.textContent = (0).toFixed(dec) + suf;
+    gsap.to(o, { v: end, duration: 1.8, scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate: () => { el.textContent = o.v.toFixed(dec) + suf; } });
+  });
+
+  // Headings rise word by word from a mask.
+  $$('.reveal').forEach(h => {
+    h.innerHTML = h.textContent.split(' ').map(w => `<span style="display:inline-block;overflow:hidden;vertical-align:top"><span style="display:inline-block">${w}</span></span>`).join(' ');
+    gsap.from(h.querySelectorAll('span > span'), { yPercent: 108, stagger: .06, scrollTrigger: { trigger: h, start: 'top 94%', once: true } });
+  });
+  // Section parts arrive in reading order: batch keeps siblings that enter together on one stagger.
+  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, .more article > *, .timeline li, .skills > div, .cta > :not(.cta-img)', {
+    start: 'top 90%', once: true,
+    onEnter: els => gsap.from(els, { opacity: 0, y: 32, stagger: .07, overwrite: true }),
+  });
+  // Pictures open from a slightly inset frame, tied to scroll.
+  $$('.more img, .campus img').forEach(el => gsap.fromTo(el, { clipPath: 'inset(8% 6% 8% 6% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: true } }));
+  gsap.fromTo('.cta-img', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('.foot .name', { yPercent: 45, opacity: 0, duration: 1.4, scrollTrigger: { trigger: '.foot', start: 'top 95%', once: true } });
+  gsap.from('.tl-fill', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+
+  const mm = gsap.matchMedia();
+  mm.add({ desk: '(min-width: 900px)', tall: '(min-width: 900px) and (min-height: 820px)', mob: '(max-width: 899px)' }, c => {
+    // DiffMate: on desktop the section holds while the review plays under your scroll; on a phone it plays once.
+    const dm = gsap.timeline({ defaults: { ease: 'power2.out', duration: .6 }, scrollTrigger: c.conditions.tall
+      ? { trigger: '#diffmate', start: 'center center', end: '+=60%', pin: true, scrub: .8 }
+      : { trigger: '#diffmate [data-ui]', start: 'top 78%', once: true } });
+    dm.from('#diffmate pre:not(.trace) .add', { opacity: 0, x: -14, stagger: .12 })
+      .from('#diffmate .review', { opacity: 0, y: 26 })
+      .from('#diffmate .trace .ln', { opacity: 0, stagger: .15 });
+    // The campus photo stays beside the timeline while you read it (desktop only).
+    if (c.conditions.desk) ScrollTrigger.create({ trigger: '.campus', start: 'top 96px', endTrigger: '.tl', end: 'bottom bottom', pin: true, pinSpacing: false });
+  });
+
+  document.fonts.ready.then(() => ScrollTrigger.refresh()); // pin positions depend on web-font metrics
+}
+</script>
+</body>
+</html>
