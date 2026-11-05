@@ -160,7 +160,7 @@
   .alert strong { font-weight: 600; }
 
   .more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(80px, 12vh, 150px); }
-  .more img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+  .more img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; }
   .more h3 { margin-top: 1.6rem; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); }
   .more p { margin-top: .9rem; max-width: 52ch; }
   .more .soft { font-size: var(--small); margin-top: .9rem; }
@@ -256,7 +256,7 @@
   <section class="hero" aria-label="Introduction">
     <!-- Photo: replace me.jpg (hero) and me-contact.jpg (contact card) next to this file. -->
     <div class="portrait" id="portrait">
-      <img src="me.jpg" alt="Vighnesh Nair in a beige blazer, lit warm against a dark background" fetchpriority="high" width="1024" height="572">
+      <img src="me.jpg" srcset="me-800.jpg 800w, me.jpg 1376w" sizes="100vw" alt="Vighnesh Nair in a beige blazer, lit warm against a dark background" fetchpriority="high" width="1376" height="768">
     </div>
     <div class="hero-grid">
       <h1 id="name">Vighnesh Nair</h1>
@@ -364,10 +364,12 @@
 
       <div class="more">
         <article>
-          <img src="assets/gen-envelope.jpg" alt="A sealed envelope with an orange wax seal on a dark table" width="1400" height="1050" loading="lazy">
+          <img src="assets/mailguard-report.jpg" style="object-position: 0 0" alt="MailGuard Pro's live report for github.com: 89 out of 100, grade B, with SPF, DKIM, DMARC and MX all passing" width="1400" height="769" loading="lazy">
           <h3>MailGuard Pro</h3>
-          <p>An email security tool that checks a domain's DNS, DKIM, DMARC and MTA-STS setup, flags misconfigurations in one report, and simulates the impact of DMARC policy changes before they are deployed.</p>
-          <p class="soft">In progress, 2026. Python, DNS.</p>
+          <p>A live email security analyzer. Give it a domain and it reads public DNS the way a receiving mail server would, checks SPF, DKIM, DMARC, MX and blocklists, and returns a 0 to 100 score, the exact records to publish and a step-by-step DMARC rollout plan.</p>
+          <p>It matched the independent checkdmarc reference on 100% of facts across 20 benchmark domains, and its message check catches 90% of spam at a 1.2% false-positive rate on held-out mail.</p>
+          <p class="soft">2026. Flask, dnspython, SQLAlchemy, React, TypeScript. 201 tests.</p>
+          <div class="links"><a class="link" href="https://mailguard-k8p0.onrender.com">Live site</a></div>
         </article>
         <article>
           <img src="assets/gen-graph.jpg" alt="A sculpture of brass spheres joined by thin wires, forming a graph, one node glowing orange" width="1400" height="1050" loading="lazy">
@@ -418,7 +420,7 @@
   <section class="close" id="contact" aria-labelledby="h-contact" style="padding-top:0">
     <div class="wrap">
       <div class="cta">
-        <img class="cta-img" src="me-contact.jpg" alt="" width="1024" height="572" loading="lazy">
+        <img class="cta-img" src="me-contact.jpg" srcset="me-contact-800.jpg 800w, me-contact.jpg 1360w" sizes="(max-width: 899px) 90vw, 1200px" alt="" width="1360" height="784" loading="lazy">
         <h2 id="h-contact">Open to SWE roles</h2>
         <p>I'm looking for a software engineering role. Email is the fastest way to reach me.</p>
         <a class="email" href="mailto:vighneshnair@vt.edu">vighneshnair@vt.edu</a>
