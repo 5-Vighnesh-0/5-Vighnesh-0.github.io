@@ -165,6 +165,11 @@
   .more h3 { margin-top: 1.6rem; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); }
   .more p { margin-top: .9rem; max-width: 52ch; }
   .more .soft { font-size: var(--small); margin-top: .9rem; }
+  .shot img { width: 100%; height: auto; }
+  .more.solo { grid-template-columns: 1fr; }
+  .more.solo article { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .more.solo h3 { margin-top: 0; }
+  .links .soft { font-size: var(--small); max-width: 34ch; }
 
   /* Experience */
   .xp { background: var(--surface); }
@@ -212,6 +217,8 @@
   @media (max-width: 899px) {
     section { padding: 88px 0; }
     .more { margin-top: 88px; }
+    .more.solo article { grid-template-columns: 1fr; }
+    .more.solo h3 { margin-top: 1.4rem; }
     .top nav > a:not(.pill):not([href="#work"]) { display: none; }
     .hero { justify-content: flex-start; padding-top: 88px; }
     .portrait { position: relative; inset: auto; height: 56svh; margin: 0 0 -14svh; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } /* taste-skill-ignore: fades the phone photo into the page */
@@ -304,7 +311,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h-work" class="reveal">Selected work</h2>
-        <p>The first two are measured on data they never trained on. The other two are in progress or built as a team.</p>
+        <p>Three shipped projects, each measured against held-out data or an independent reference, and one team research project.</p>
       </div>
 
       <article class="case" id="diffmate" aria-labelledby="h-diffmate">
@@ -363,20 +370,35 @@
         </figure>
       </article>
 
-      <div class="more">
-        <article>
-          <img src="assets/mailguard-report.jpg" style="object-position: 0 0" alt="MailGuard Pro's live report for github.com: 89 out of 100, grade B, with SPF, DKIM, DMARC and MX all passing" width="1400" height="769" loading="lazy">
-          <h3>MailGuard Pro</h3>
-          <p>A live email security analyzer. Give it a domain and it reads public DNS the way a receiving mail server would, checks SPF, DKIM, DMARC, MX and blocklists, and returns a 0 to 100 score, the exact records to publish and a step-by-step DMARC rollout plan.</p>
-          <p>It matched the independent checkdmarc reference on 100% of facts across 20 benchmark domains, and its message check catches 90% of spam at a 1.2% false-positive rate on held-out mail.</p>
-          <p class="soft">2026. Flask, dnspython, SQLAlchemy, React, TypeScript. 201 tests.</p>
-          <div class="links"><a class="link" href="https://mailguardpro.site">mailguardpro.site</a></div>
-        </article>
+      <article class="case" id="mailguard" aria-labelledby="h-mailguard" style="margin-top:clamp(96px, 14vh, 160px)">
+        <div class="case-copy">
+          <h3 id="h-mailguard">MailGuard Pro</h3>
+          <p>A live email security analyzer. Give it a domain and it reads public DNS the way a receiving mail server would: SPF, DKIM, DMARC, MX and blocklists. It returns a 0 to 100 score, the exact records to publish and a step-by-step DMARC rollout plan. A separate message check triages a pasted email.</p>
+          <dl class="metrics">
+            <div><dt>of facts matched the independent checkdmarc reference on 20 live domains</dt><dd><span data-count="100">100</span><sup>%</sup></dd></div>
+            <div><dt>of spam caught by the message check, at 1.2% false positives</dt><dd><span data-count="90">90</span><sup>%</sup></dd></div>
+            <div><dt>false alarms on clean control domains</dt><dd>0<sup>/18</sup></dd></div>
+            <div><dt>median time for a full scan on live DNS</dt><dd><span data-count="341">341</span><sup>ms</sup></dd></div>
+          </dl>
+          <div class="links"><a class="pill" href="https://mailguardpro.site">mailguardpro.site <i class="up" aria-hidden="true">↗</i></a><span class="soft">Flask, dnspython, SQLAlchemy, React, TypeScript. 201 tests. Source in a private repo.</span></div>
+        </div>
+        <figure style="margin:0">
+          <div data-ui class="shot">
+            <div class="ui-bar"><span>mailguardpro.site/results/github.com</span><span>live report</span></div>
+            <img src="assets/mailguard-report.jpg" alt="MailGuard Pro's live report for github.com: 89 out of 100, grade B, with SPF, DKIM, DMARC and MX all passing" width="1400" height="769" loading="lazy">
+          </div>
+          <figcaption class="caption">The live report for github.com. On a frozen holdout of faults it had never seen, it caught 10 of 15 (checkdmarc: 12), with no false alarms.</figcaption>
+        </figure>
+      </article>
+
+      <div class="more solo">
         <article>
           <img src="assets/gen-graph.jpg" alt="A sculpture of brass spheres joined by thin wires, forming a graph, one node glowing orange" width="1400" height="1050" loading="lazy">
+          <div>
           <h3>GNN intrusion detection</h3>
           <p>Models traffic as a graph, with hosts as nodes and flows as edges. Implemented E-GraphSAGE with an attention-based aggregation extension, evaluated across NF-UNSW-NB15-v2 and NF-CSE-CIC-IDS2018-v2, and added an LLM layer that explains alerts in plain language.</p>
           <p class="soft">Four-person team, 2026. Python, GNNs, LLMs.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -594,7 +616,7 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
     gsap.from(h.querySelectorAll('span > span'), { yPercent: 108, stagger: .06, scrollTrigger: { trigger: h, start: 'top 94%', once: true } });
   });
   // Section parts arrive in reading order: batch keeps siblings that enter together on one stagger.
-  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, .more article > *, .timeline li, .skills > div, .cta > :not(.cta-img)', {
+  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, .more article > *, .timeline li, .skills > div, .cta > :not(.cta-img)', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 32, stagger: .07, overwrite: true }),
   });
