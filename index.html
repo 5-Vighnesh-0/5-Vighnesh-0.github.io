@@ -118,6 +118,8 @@
   .case.flip { grid-template-columns: 6fr 6fr; }
   .case h3 { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.2rem); }
   .case.flip .case-copy { order: 2; }
+  .case > * { min-width: 0; } /* a loading image's alt text would otherwise stretch the column off-screen */
+  .shot img { display: block; width: 100%; height: auto; color: transparent; background: var(--surface-2); }
   .case-copy > p { margin-top: 1.2rem; max-width: 46ch; }
   .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 2.2rem 0 0; }
   .metrics div { display: flex; flex-direction: column; }
@@ -128,6 +130,7 @@
 
   /* Interface fragments: the product's own chrome lives inside [data-ui]. */
   [data-ui] { background: var(--surface); border-radius: 18px; overflow: hidden; }
+  .ui-bar > :first-child { min-width: 0; overflow-wrap: anywhere; }
   .ui-bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--surface-2); color: var(--ink-soft); font-size: var(--small); }
   pre.code { margin: 0; padding: 14px 0; overflow-x: auto; font: 14px/1.65 var(--code); color: #d9d6d0; }
   pre.code .ln { display: grid; grid-template-columns: 3.2em 1.4em 1fr; padding-right: 16px; }
@@ -150,7 +153,7 @@
   .meter { flex: 1 1 220px; }
   .meter b { font-variant-numeric: tabular-nums; }
   .meter-track { height: 6px; margin-top: 8px; border-radius: 6px; background: rgba(239, 238, 234, .1); overflow: hidden; }
-  .meter-fill { height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
+  .meter-fill { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .15s linear; }
   .alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; border-radius: 12px; background: rgba(255, 91, 31, .14); }
   .alert:not(.on) { visibility: hidden; }
   .nowrap { white-space: nowrap; }
@@ -171,7 +174,7 @@
   .f1-row { padding: 6px 0; border-radius: 6px; }
   .f1-name { font-size: var(--small); }
   .f1-track { height: 14px; background: linear-gradient(to right, rgba(239, 238, 234, .09) 1px, transparent 1px) 0 0 / 25% 100%; }
-  .f1-bar { display: block; height: 100%; width: calc(var(--v, 0) * 100%); border-radius: 0 4px 4px 0; background: #6b6863; transition: width .6s cubic-bezier(.16, 1, .3, 1); }
+  .f1-bar { display: block; height: 100%; width: 100%; clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0 round 0 4px 4px 0); background: #6b6863; transition: clip-path .6s cubic-bezier(.16, 1, .3, 1); }
   .f1-row.gnn .f1-bar { background: var(--accent); }
   .f1-val { text-align: right; font-size: var(--small); font-variant-numeric: tabular-nums; }
   .f1-axis { padding: 2px 18px 0; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -202,12 +205,16 @@
   .skills dt { margin-bottom: .6rem; font-weight: 600; }
   .skills dd { margin: 0; line-height: 1.8; }
 
-  /* Contact: the photo is the field; a neutral scrim sits under the words. */
+  /* Contact: the brass graph is the ground; a signal crosses it as the card arrives. */
   .close { padding-bottom: 0; }
-  .cta { position: relative; overflow: hidden; padding: clamp(44px, 7vw, 104px) clamp(24px, 5vw, 80px); border-radius: 28px; background: var(--field); color: #fff; }
-  .cta-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
-  .cta::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .2) 55%, transparent); } /* taste-skill-ignore: neutral scrim over the photo */
-  .cta > :not(.cta-img) { position: relative; z-index: 2; max-width: 54%; }
+  .cta { position: relative; overflow: hidden; padding: clamp(44px, 7vw, 104px) clamp(24px, 5vw, 80px); border-radius: 28px; background: #0d0b0a; color: #fff; }
+  .cta-art { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .cta-art img, .cta-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cta-art svg { mix-blend-mode: screen; pointer-events: none; }
+  .cta-art .route { fill: none; stroke: #ffc7a1; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .cta-art .spark { opacity: 0; }
+  .cta > :not(.cta-art) { position: relative; z-index: 2; max-width: 54%; }
+  @media (min-width: 900px) { .cta .email { max-width: none; white-space: nowrap; } } /* desktop: the address crosses onto the art rather than breaking */
   .cta p { margin-top: 1.2rem; max-width: 40ch; }
   .email { display: inline-block; margin-top: 2rem; font: 800 clamp(2rem, 1.1rem + 3vw, 3.8rem)/1 var(--display); text-decoration-thickness: 3px; text-decoration-color: rgba(255, 255, 255, .45); overflow-wrap: anywhere; transition: text-decoration-color .2s; }
   .email:hover { text-decoration-color: #fff; }
@@ -237,9 +244,8 @@
     .case.flip .case-copy { order: 0; }
     .campus img { aspect-ratio: 16 / 10; }
     .skills { grid-template-columns: 1fr 1fr; }
-    .cta-img { position: static; height: auto; aspect-ratio: 16 / 10; margin-bottom: 28px; border-radius: 18px; object-position: 75% 30%; }
-    .cta::before { display: none; }
-    .cta > :not(.cta-img) { max-width: none; }
+    .cta-art { position: relative; width: auto; aspect-ratio: 4 / 3; margin: 0 0 28px; overflow: hidden; border-radius: 18px; -webkit-mask-image: none; mask-image: none; }
+    .cta > :not(.cta-art) { max-width: none; }
   }
   @media (max-width: 520px) {
     .top { gap: 12px; }
@@ -250,6 +256,7 @@
     .skills { grid-template-columns: 1fr; }
     pre.code { font-size: 13px; }
   }
+  @media (max-width: 359px) { .top .mark { font-size: 1.15rem; } .top nav { gap: 10px; } .top .pill { padding: 0 12px; } }
   @media (prefers-reduced-motion: reduce) {
     .pill, .pill i, .alert, .meter-fill, .f1-bar { transition: none; }
   }
@@ -271,7 +278,7 @@
 
 <main id="top">
   <section class="hero" aria-label="Introduction">
-    <!-- Photo: replace me.jpg (hero) and me-contact.jpg (contact card) next to this file. -->
+    <!-- Photo: replace me.jpg (hero) next to this file. The contact card uses assets/gen-graph.jpg. -->
     <div class="portrait" id="portrait">
       <img src="me.jpg" srcset="me-800.jpg 800w, me-1600.jpg 1600w, me.jpg 2400w" sizes="100vw" alt="Vighnesh Nair in a beige blazer, lit warm against a dark background" fetchpriority="high" width="2400" height="1340">
     </div>
@@ -471,7 +478,15 @@
   <section class="close" id="contact" aria-labelledby="h-contact" style="padding-top:0">
     <div class="wrap">
       <div class="cta">
-        <img class="cta-img" src="me-contact.jpg" srcset="me-contact-800.jpg 800w, me-contact-1600.jpg 1600w, me-contact.jpg 2400w" sizes="(max-width: 899px) 90vw, 1200px" alt="" width="2400" height="1384" loading="lazy">
+        <div class="cta-art" aria-hidden="true">
+          <img src="assets/gen-graph.jpg" alt="" width="1400" height="1050" loading="lazy">
+          <svg viewBox="0 0 1400 1050" preserveAspectRatio="xMidYMid slice">
+            <defs><radialGradient id="spark"><stop offset="0" stop-color="#fff4ea"/><stop offset=".25" stop-color="#ffb07a" stop-opacity=".85"/><stop offset="1" stop-color="#ff5b1f" stop-opacity="0"/></radialGradient></defs>
+            <polyline class="route" points="316,670 533,490 755,393 932,460 828,612"/>
+            <circle class="spark" cx="316" cy="670" r="70" fill="url(#spark)"/><circle class="spark" cx="533" cy="490" r="70" fill="url(#spark)"/><circle class="spark" cx="755" cy="393" r="70" fill="url(#spark)"/><circle class="spark" cx="932" cy="460" r="70" fill="url(#spark)"/><circle class="spark" cx="828" cy="612" r="110" fill="url(#spark)"/>
+            <circle class="packet" cx="316" cy="670" r="34" fill="url(#spark)"/>
+          </svg>
+        </div>
         <h2 id="h-contact">Open to full-time roles</h2>
         <p>I graduate in May 2027 and I'm looking for a full-time software engineering role. Email is the fastest way to reach me.</p>
         <a class="email" href="mailto:vighneshnair@vt.edu">vighneshnair@vt.edu</a>
@@ -514,7 +529,7 @@ function net() {
   const NEED = 20;
   let count = 0, scanning = false;
   const statusEl = $('#net-status');
-  const setCount = n => { count = n; countEl.textContent = Math.min(n, NEED); fillEl.style.width = Math.min(n / NEED, 1) * 100 + '%'; };
+  const setCount = n => { count = n; countEl.textContent = Math.min(n, NEED); fillEl.style.transform = `scaleX(${Math.min(n / NEED, 1)})`; };
   let renderer = null;
   try { if (window.THREE) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { renderer = null; }
   if (!renderer) { // no WebGL or no three.js: the readout and button still tell the story
@@ -662,10 +677,45 @@ new IntersectionObserver(([e], io) => {
   show('unsw');
 })();
 
+// ---- Contact card: a signal crosses the brass graph and lands on the lit sphere, tied to scroll. ----
+const route = (() => {
+  const line = $('.cta-art .route'), packet = $('.cta-art .packet'), sparks = $$('.cta-art .spark');
+  const pts = line.getAttribute('points').trim().split(/\s+/).map(p => p.split(',').map(Number));
+  const seg = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  const total = seg.reduce((a, b) => a + b, 0), at = [0];
+  seg.forEach(l => at.push(at[at.length - 1] + l));
+  line.style.strokeDasharray = total; line.style.strokeDashoffset = total;
+  return p => {
+    const d = Math.min(p / .85, 1) * total; // the last 15% of the scroll is the landing
+    line.style.strokeDashoffset = total - d;
+    let i = seg.findIndex((l, k) => d <= at[k + 1]); if (i < 0) i = seg.length - 1;
+    const t = seg[i] ? (d - at[i]) / seg[i] : 1;
+    packet.setAttribute('cx', pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t);
+    packet.setAttribute('cy', pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t);
+    packet.style.opacity = d >= total ? 0 : 1;
+    sparks.forEach((sp, k) => { sp.style.opacity = k === sparks.length - 1 ? Math.max(0, (p - .85) / .15) : (d >= at[k] ? .55 : 0); });
+  };
+})();
+route(1); // finished state unless the scroll choreography below takes over
+
 // ---- Scroll choreography (GSAP). Skipped for reduced motion or if the CDN is unreachable, so all content stays visible. ----
 if (window.gsap && window.ScrollTrigger && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: 'expo.out', duration: 1.1 }); // one easing family everywhere, so motion feels like one hand
+
+  // Pins first: a pin adds scroll space, and triggers below it only measure that space if it already exists.
+  const mm = gsap.matchMedia();
+  mm.add({ desk: '(min-width: 900px)', tall: '(min-width: 900px) and (min-height: 820px)', mob: '(max-width: 899px)' }, c => {
+    // DiffMate: on desktop the section holds while the review plays under your scroll; on a phone it plays once.
+    const dm = gsap.timeline({ defaults: { ease: 'power2.out', duration: .6 }, scrollTrigger: c.conditions.tall
+      ? { trigger: '#diffmate', start: 'center center', end: '+=60%', pin: true, scrub: .8 }
+      : { trigger: '#diffmate [data-ui]', start: 'top 78%', once: true } });
+    dm.from('#diffmate pre:not(.trace) .add', { opacity: 0, x: -14, stagger: .12 })
+      .from('#diffmate .review', { opacity: 0, y: 26 })
+      .from('#diffmate .trace .ln', { opacity: 0, stagger: .15 });
+    // The campus photo stays beside the timeline while you read it (desktop only).
+    if (c.conditions.desk) ScrollTrigger.create({ trigger: '.campus', start: 'top 96px', endTrigger: '.tl', end: 'bottom bottom', pin: true, pinSpacing: false });
+  });
 
   // Hero: the name rises out of its own baseline, then the rest settles in.
   const name = $('#name'), text = name.textContent;
@@ -693,29 +743,19 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
     gsap.from(h.querySelectorAll('span > span'), { yPercent: 108, stagger: .06, scrollTrigger: { trigger: h, start: 'top 94%', once: true } });
   });
   // Section parts arrive in reading order: batch keeps siblings that enter together on one stagger.
-  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, #gnn figure, .timeline li, .skills > div, .cta > :not(.cta-img)', {
+  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, #gnn figure, .timeline li, .skills > div, .cta > :not(.cta-art)', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 32, stagger: .07, overwrite: true }),
   });
   // Pictures open from a slightly inset frame, tied to scroll.
   $$('.campus img').forEach(el => gsap.fromTo(el, { clipPath: 'inset(8% 6% 8% 6% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none',
     scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: true } }));
-  gsap.fromTo('.cta-img', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.cta-art', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
+  route(0);
+  ScrollTrigger.create({ trigger: '.cta', start: 'top 85%', end: 'top 25%', scrub: .6, onUpdate: s => route(s.progress) });
   gsap.from('.foot .name', { yPercent: 45, opacity: 0, duration: 1.4, scrollTrigger: { trigger: '.foot', start: 'top 95%', once: true } });
   gsap.from('.tl-fill', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
 
-  const mm = gsap.matchMedia();
-  mm.add({ desk: '(min-width: 900px)', tall: '(min-width: 900px) and (min-height: 820px)', mob: '(max-width: 899px)' }, c => {
-    // DiffMate: on desktop the section holds while the review plays under your scroll; on a phone it plays once.
-    const dm = gsap.timeline({ defaults: { ease: 'power2.out', duration: .6 }, scrollTrigger: c.conditions.tall
-      ? { trigger: '#diffmate', start: 'center center', end: '+=60%', pin: true, scrub: .8 }
-      : { trigger: '#diffmate [data-ui]', start: 'top 78%', once: true } });
-    dm.from('#diffmate pre:not(.trace) .add', { opacity: 0, x: -14, stagger: .12 })
-      .from('#diffmate .review', { opacity: 0, y: 26 })
-      .from('#diffmate .trace .ln', { opacity: 0, stagger: .15 });
-    // The campus photo stays beside the timeline while you read it (desktop only).
-    if (c.conditions.desk) ScrollTrigger.create({ trigger: '.campus', start: 'top 96px', endTrigger: '.tl', end: 'bottom bottom', pin: true, pinSpacing: false });
-  });
 
   document.fonts.ready.then(() => ScrollTrigger.refresh()); // pin positions depend on web-font metrics
 }
