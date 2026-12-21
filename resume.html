@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Source for resume.pdf. Rebuild after editing:
+     google-chrome --headless --no-pdf-header-footer --print-to-pdf=resume.pdf resume.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vighnesh Nair, Resume</title>
+<style>
+  @page { size: letter; margin: 0.22in 0.5in 0.2in; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 8.25pt/8.8pt "Liberation Sans", Arial, sans-serif; color: #111; }
+  h1 { font-size: 19pt; line-height: 21pt; text-align: center; letter-spacing: 0.3pt; }
+  .contact { text-align: center; color: #555; font-size: 8.4pt; line-height: 10pt; margin-top: 2pt; }
+  h2 { font-size: 11pt; line-height: 12pt; text-transform: uppercase; border-bottom: 0.75pt solid #111;
+       margin: 3pt 0 2pt; padding-bottom: 1pt; }
+  .entry { margin-top: 2pt; }
+  .entry:first-of-type { margin-top: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row b { font-weight: bold; }
+  .sub { font-style: italic; }
+  ul { padding-left: 10.5pt; margin-top: 0.5pt; }
+  li { padding-left: 0; }
+  li::marker { font-size: 7pt; }
+  .skills { margin-top: 0; }
+</style>
+</head>
+<body>
+<h1>VIGHNESH NAIR</h1>
+<p class="contact">Alexandria, VA, United States &nbsp;•&nbsp; vighneshnair@vt.edu &nbsp;•&nbsp; 5-vighnesh-0.github.io &nbsp;•&nbsp; github.com/5-Vighnesh-0</p>
+
+<h2>Summary</h2>
+<p>Master of Engineering student in Computer Science and Applications at Virginia Tech, focused on AI agents, network and email security, machine learning, and full-stack development. Built and deployed DiffMate (AI pull request reviewer), MailGuard Pro (email authentication analyzer) and SentinelStream (real-time intrusion detection on one laptop CPU). Hands-on with DNS, DKIM, DMARC and MTA-STS tooling, graph neural network based intrusion detection, and Python/TypeScript applications. Previous data analysis and data science internships. Looking for full-time software engineering roles starting May 2027 where I can build practical, well-tested systems.</p>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><b>Operations Assistant</b><span>May 2026 – Present</span></div>
+  <div class="sub">Virginia Tech</div>
+  <ul>
+    <li>Run front desk operations for visitors, clients and staff: handle phone calls, emails and walk-in requests, direct inquiries to the right team, and maintain records, schedules, tracking spreadsheets, supplies and logistics.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Data Analyst Intern</b><span>Feb 2025 – Apr 2025</span></div>
+  <div class="sub">Spectra Assistive Technologies Pvt Ltd</div>
+  <ul>
+    <li>Worked on the Super Mouse project, an assistive input device for people with physical disabilities, collecting and cleaning data from a wide variety of sources to improve project efficiency.</li>
+    <li>Built dashboards and visualizations in Tableau and Power BI so non-technical stakeholders could understand trends and results quickly.</li>
+    <li>Wrote reports summarizing findings, key metrics and recommendations for the company.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Data Science Intern</b><span>Sep 2023 – Oct 2023</span></div>
+  <div class="sub">Lakshya Space</div>
+  <ul>
+    <li>Analyzed engine pressure data and built predictive models to forecast future values, then evaluated how accurate the predictions were.</li>
+    <li>Used Python with Pandas and NumPy for data preparation, Matplotlib for plotting, and Keras for model building.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><b>DiffMate: AI Pull Request Review Agent</b><span>2026</span></div>
+  <div class="sub">Personal project | live at diffmate-kgzb.onrender.com | github.com/5-Vighnesh-0/diffmate</div>
+  <ul>
+    <li>Built and deployed a GitHub App that reviews pull requests with an LLM agent (Gemini function calling, 4 read-only tools, step, token and daily caps) and posts at most 5 inline comments; runs 24/7 on free tiers (Render, Neon) at $0.</li>
+    <li>Built a 60-PR benchmark from 10 open-source projects with a resumable runner: on 12 held-out PRs, 100% precision, 0 false alarms per PR and 60% recall (linters alone: 10%); a focused second-look pass doubled held-out recall from 30% to 60% with no new false alarms.</li>
+    <li>Secured it end to end: HMAC-verified webhooks with replay protection, repo-scoped GitHub tokens, OAuth + PKCE login with CSRF tokens, per-user authorization, rate limits and a strict CSP; resisted 8 of 8 planted prompt-injection attacks.</li>
+    <li>React/TypeScript frontend with a scroll-driven landing page and a plain-language dashboard (Lighthouse 94+ performance, 100 accessibility); 241 backend tests plus frontend tests in GitHub Actions CI with pip-audit, pnpm audit and gitleaks.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>SentinelStream: Real-Time Network Intrusion Detection</b><span>2026</span></div>
+  <div class="sub">Personal project | github.com/5-Vighnesh-0/sentinelstream</div>
+  <ul>
+    <li>Built a real-time intrusion detection system on a single laptop CPU: Scapy capture with a bounded drop-oldest queue, a flow table, ML detectors, and a FastAPI backend that streams alerts to a React dashboard over WebSocket and stores them in SQLite; fully offline, no cloud, paid APIs or GPU.</li>
+    <li>Trained a Random Forest on CICIDS2017 that reached F1 0.96 and PR-AUC 0.99 on a held-out split at about 4 ms per flow; added a cross-flow port-scan rule (20 distinct targets in 10 s) and an Isolation Forest that flags unnamed anomalies.</li>
+    <li>Hardened PCAP uploads with size, type and origin checks and a sandboxed parser with memory, CPU and time limits; ships with Docker Compose and a reproducible benchmark script.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>MailGuard Pro: Email Authentication Analyzer</b><span>2026</span></div>
+  <div class="sub">Personal project | live at mailguardpro.site</div>
+  <ul>
+    <li>Built and deployed an email security analyzer that reads a domain's public DNS and checks SPF, DKIM, DMARC, MX and blocklists the way a receiving server would, returning a 0–100 score, the exact records to publish and a phased DMARC rollout plan.</li>
+    <li>Matched the independent checkdmarc reference on 100% of facts across 20 benchmark domains; a message check flags 90% of spam at a 1.2% false-positive rate on held-out SpamAssassin mail.</li>
+    <li>Flask, dnspython and SQLAlchemy backend, React/TypeScript frontend; 201 tests; fixed two DoS bugs found in a security audit.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Network Intrusion Detection with Graph Neural Networks</b><span>2026</span></div>
+  <div class="sub">Personal project</div>
+  <ul>
+    <li>Four-person team project detecting malicious traffic by modeling it as a graph, with hosts as nodes and flows as edges.</li>
+    <li>Implemented E-GraphSAGE with an attention-based aggregation extension, class weighting for imbalanced attack data, and hyperparameter tuning.</li>
+    <li>Evaluated on NF-UNSW-NB15-v2 and NF-CSE-CIC-IDS2018-v2, including cross-dataset experiments, and added an LLM layer that explains alerts in plain language.</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><b>Master of Engineering, Computer Science and Applications</b><span>Expected May 2027</span></div>
+  <div class="sub">Virginia Tech</div>
+</div>
+<div class="entry">
+  <div class="row"><b>Bachelor of Engineering, Computer Science and Engineering</b><span>Nov 2021 – Jun 2025</span></div>
+  <div class="sub">New Horizon College of Engineering</div>
+</div>
+
+<h2>Skills</h2>
+<ul class="skills">
+  <li><b>Languages:</b> Python, JavaScript, TypeScript, SQL, Bash, Java, C, C++, HTML, CSS</li>
+  <li><b>Frameworks and libraries:</b> FastAPI, Flask, SQLAlchemy, dnspython, React JS, Vite, Framer Motion, Pandas, NumPy, Matplotlib, Keras, scikit-learn, Scapy</li>
+  <li><b>Machine learning and data:</b> LLM agents and tool calling, LLM evaluation, graph neural networks (E-GraphSAGE), predictive modeling, data analysis, data visualization</li>
+  <li><b>Security and networking:</b> Application security, network security, intrusion detection, email authentication, DNS, DKIM, DMARC, MTA-STS</li>
+  <li><b>Tools and platforms:</b> Git, GitHub, GitHub Actions (CI/CD), Docker, PostgreSQL, Redis, MySQL, MongoDB, SQLite, REST APIs, WebSocket, pytest, Vitest, Render, Tableau, Power BI, Linux, Windows, MS Office</li>
+  <li><b>IT operations:</b> IT ticketing, system monitoring, technical troubleshooting, incident management</li>
+  <li><b>Professional:</b> Problem solving, communication, documentation, teamwork, adaptability</li>
+</ul>
+
+<h2>Additional Information</h2>
+<ul class="skills">
+  <li><b>Certifications:</b> Google Cybersecurity Certificate, Meta Data Analyst Certificate, Google AI Essentials</li>
+  <li><b>Languages:</b> English, Malayalam, Japanese</li>
+</ul>
+</body>
+</html>
