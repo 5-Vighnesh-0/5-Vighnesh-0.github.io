@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Link previews: if the site moves to another address, change the two URLs below. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vighnesh Nair | Software Engineer">
@@ -469,7 +469,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -484,7 +483,7 @@ const solid = () => bar.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', solid, { passive: true }); solid();
 
 // ---- The flow graph (three.js). Mirrors SentinelStream's scan rule: 20 distinct (host, port) targets in 10 s. ----
-(function net() {
+function net() {
   const canvas = $('#net-canvas'), countEl = $('#net-count'), fillEl = $('#net-fill'), alertEl = $('#net-alert'), runBtn = $('#net-run');
   const NEED = 20;
   let count = 0, scanning = false;
@@ -494,6 +493,7 @@ addEventListener('scroll', solid, { passive: true }); solid();
   try { if (window.THREE) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { renderer = null; }
   if (!renderer) { // no WebGL or no three.js: the readout and button still tell the story
     canvas.remove();
+    if (window.ScrollTrigger) ScrollTrigger.refresh(); // this now runs after GSAP measured the page
     runBtn.addEventListener('click', () => { setCount(NEED); alertEl.classList.add('on'); statusEl.textContent = 'High severity PortScan alert raised by the port-scan rule.'; });
     return;
   }
@@ -585,7 +585,16 @@ addEventListener('scroll', solid, { passive: true }); solid();
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   addEventListener('resize', () => { w = 0; draw(); });
   draw();
-})();
+}
+// three.js is ~118 KB, so fetch it only when the graph is about to scroll into view. If it fails, net() falls back.
+new IntersectionObserver(([e], io) => {
+  if (!e.isIntersecting) return;
+  io.disconnect();
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload = s.onerror = net;
+  document.head.append(s);
+}, { rootMargin: '800px 0px' }).observe($('#net'));
 
 // ---- Scroll choreography (GSAP). Skipped for reduced motion or if the CDN is unreachable, so all content stays visible. ----
 if (window.gsap && window.ScrollTrigger && !reduced) {
