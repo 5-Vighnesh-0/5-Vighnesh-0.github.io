@@ -160,15 +160,27 @@
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
   .alert strong { font-weight: 600; }
 
-  .more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: clamp(80px, 12vh, 150px); }
-  .more img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; }
-  .more h3 { margin-top: 1.6rem; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); }
-  .more p { margin-top: .9rem; max-width: 52ch; }
-  .more .soft { font-size: var(--small); margin-top: .9rem; }
-  .shot img { width: 100%; height: auto; }
-  .more.solo { grid-template-columns: 1fr; }
-  .more.solo article { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
-  .more.solo h3 { margin-top: 0; }
+  /* GNN results: one bar per model, macro F1 on a fixed 0-1 scale. */
+  .f1 { position: relative; }
+  .f1-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 6px; }
+  .f1-tab { min-height: 38px; padding: 0 15px; border: 1px solid rgba(239, 238, 234, .18); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 600 var(--small)/1 var(--text); cursor: pointer; }
+  .f1-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .f1-tab:focus-visible, .f1-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .f1-rows { list-style: none; margin: 0; padding: 12px 18px 0; display: grid; gap: 6px; }
+  .f1-row, .f1-axis { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.2rem; align-items: center; gap: 12px; }
+  .f1-row { padding: 6px 0; border-radius: 6px; }
+  .f1-name { font-size: var(--small); }
+  .f1-track { height: 14px; background: linear-gradient(to right, rgba(239, 238, 234, .09) 1px, transparent 1px) 0 0 / 25% 100%; }
+  .f1-bar { display: block; height: 100%; width: calc(var(--v, 0) * 100%); border-radius: 0 4px 4px 0; background: #6b6863; transition: width .6s cubic-bezier(.16, 1, .3, 1); }
+  .f1-row.gnn .f1-bar { background: var(--accent); }
+  .f1-val { text-align: right; font-size: var(--small); font-variant-numeric: tabular-nums; }
+  .f1-axis { padding: 2px 18px 0; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .f1-ticks { display: flex; justify-content: space-between; }
+  .f1-key { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 18px 18px; color: var(--ink-soft); font-size: var(--small); }
+  .f1-key .k { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #6b6863; }
+  .f1-key .k.gnn { background: var(--accent); }
+  .f1-tip { position: absolute; z-index: 2; pointer-events: none; padding: 8px 11px; border-radius: 8px; background: var(--surface-2); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font-size: var(--small); max-width: calc(100% - 16px); }
+  @media (max-width: 520px) { .f1-row, .f1-axis { grid-template-columns: minmax(0, 8rem) 1fr 2.8rem; gap: 10px; } }
   .links .soft { font-size: var(--small); max-width: 34ch; }
 
   /* Experience */
@@ -216,15 +228,12 @@
   }
   @media (max-width: 899px) {
     section { padding: 88px 0; }
-    .more { margin-top: 88px; }
-    .more.solo article { grid-template-columns: 1fr; }
-    .more.solo h3 { margin-top: 1.4rem; }
     .top nav > a:not(.pill):not([href="#work"]) { display: none; }
     .hero { justify-content: flex-start; padding-top: 88px; }
     .portrait { position: relative; inset: auto; height: 56svh; margin: 0 0 -14svh; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } /* taste-skill-ignore: fades the phone photo into the page */
     .facts { grid-template-columns: 1fr; gap: 16px; }
     .stats { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
-    .about .wrap, .case, .case.flip, .more, .xp-grid { grid-template-columns: 1fr; }
+    .about .wrap, .case, .case.flip, .xp-grid { grid-template-columns: 1fr; }
     .case.flip .case-copy { order: 0; }
     .campus img { aspect-ratio: 16 / 10; }
     .skills { grid-template-columns: 1fr 1fr; }
@@ -242,7 +251,7 @@
     pre.code { font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .pill, .pill i, .alert, .meter-fill { transition: none; }
+    .pill, .pill i, .alert, .meter-fill, .f1-bar { transition: none; }
   }
 </style>
 </head>
@@ -391,16 +400,33 @@
         </figure>
       </article>
 
-      <div class="more solo">
-        <article>
-          <img src="assets/gen-graph.jpg" alt="A sculpture of brass spheres joined by thin wires, forming a graph, one node glowing orange" width="1400" height="1050" loading="lazy">
-          <div>
-          <h3>GNN intrusion detection</h3>
-          <p>Models traffic as a graph, with hosts as nodes and flows as edges. Implemented E-GraphSAGE with an attention-based aggregation extension, evaluated across NF-UNSW-NB15-v2 and NF-CSE-CIC-IDS2018-v2, and added an LLM layer that explains alerts in plain language.</p>
-          <p class="soft">Four-person team, 2026. Python, GNNs, LLMs.</p>
+      <article class="case flip" id="gnn" aria-labelledby="h-gnn" style="margin-top:clamp(96px, 14vh, 160px)">
+        <div class="case-copy">
+          <h3 id="h-gnn">GNN intrusion detection</h3>
+          <p>Models network traffic as a graph, with hosts as nodes and flows as edges, and classifies every flow with E-GraphSAGE plus an attention-based extension. Compared against Random Forest, XGBoost and an MLP on NF-UNSW-NB15-v2 and NF-CICIDS2018-v3, with an LLM layer that explains each alert in plain language.</p>
+          <dl class="metrics">
+            <div><dt>binary F1 on UNSW-NB15 (attack vs. benign), level with Random Forest</dt><dd data-count="0.953">0.953</dd></div>
+            <div><dt>macro F1 on CIC-IDS2018 with attention, tying Random Forest's 0.666</dt><dd data-count="0.672">0.672</dd></div>
+            <div><dt>F1 on Infilteration, where every baseline scored 0.014 or less</dt><dd data-count="0.36">0.36</dd></div>
+            <div><dt>CIC-IDS2018 flows the GNN trained on</dt><dd><span data-count="13.3">13.3</span><sup>M</sup></dd></div>
+          </dl>
+          <div class="links"><a class="pill" href="https://krishnaink.github.io/Graph-Based-Network-Intrusion-Detection/">Project page <i class="up" aria-hidden="true">↗</i></a><span class="soft">Four-person team, 2026. Final report, slides and demo video on the project page.</span></div>
+        </div>
+        <figure style="margin:0">
+          <div data-ui class="f1">
+            <div class="ui-bar"><span>Macro F1 by attack type, test set</span><span id="f1-note">GNN bars: 3-seed means</span></div>
+            <div class="f1-tabs" role="group" aria-label="Dataset">
+              <button type="button" class="f1-tab" aria-pressed="true" data-set="unsw">UNSW-NB15</button>
+              <button type="button" class="f1-tab" aria-pressed="false" data-set="cic">CIC-IDS2018</button>
+            </div>
+            <ul class="f1-rows" id="f1-rows" aria-live="polite"></ul>
+            <div class="f1-axis" aria-hidden="true"><span></span><span class="f1-ticks"><span>0</span><span>0.5</span><span>1</span></span><span></span></div>
+            <div class="f1-key"><span><i class="k gnn"></i>Graph neural network</span><span><i class="k base"></i>Flow-only baseline</span></div>
+            <div class="f1-tip" id="f1-tip" role="tooltip" hidden></div>
           </div>
-        </article>
-      </div>
+          <figcaption class="caption" id="f1-cap">UNSW-NB15 test set, 475,000 flows. Giving the classifier each flow's own features lifted macro F1 from 0.282 to 0.511; tree models still lead on naming the attack type.</figcaption>
+        </figure>
+      </article>
     </div>
   </section>
 
@@ -596,6 +622,46 @@ new IntersectionObserver(([e], io) => {
   document.head.append(s);
 }, { rootMargin: '800px 0px' }).observe($('#net'));
 
+// ---- GNN results chart. Numbers from the team's final poster (test sets). ----
+(function f1() {
+  const DATA = {
+    unsw: { note: 'GNN bars: 3-seed means', cap: "UNSW-NB15 test set, 475,000 flows. Giving the classifier each flow's own features lifted macro F1 from 0.282 to 0.511; tree models still lead on naming the attack type.",
+      rows: [['E-GraphSAGE (published)', .282, .874, 1], ['E-GraphSAGE (ours)', .511, .953, 1], ['Random Forest', .614, .953, 0], ['XGBoost', .651, .955, 0], ['MLP', .524, .926, 0]] },
+    cic: { note: 'All bars: 3-seed means', cap: 'CIC-IDS2018 episode split, test set of 4,475,000 flows. The attention GNN ties Random Forest within seed noise; the baselines trained on 300,000 to 500,000 flows, the GNN on all 13.3 million.',
+      rows: [['E-GraphSAGE', .651, .939, 1], ['E-GraphSAGE + attention', .672, .931, 1], ['Random Forest', .666, .962, 0], ['XGBoost', .639, .956, 0], ['MLP', .624, .953, 0]] },
+  };
+  const list = $('#f1-rows'), tip = $('#f1-tip'), box = list.closest('.f1'), tabs = $$('.f1-tab');
+  const rows = DATA.unsw.rows.map(() => {
+    const li = document.createElement('li'); li.className = 'f1-row'; li.tabIndex = 0;
+    li.innerHTML = '<span class="f1-name"></span><span class="f1-track"><span class="f1-bar"></span></span><span class="f1-val"></span><span class="sr"></span>';
+    list.append(li); return li;
+  });
+  let cur;
+  function show(key) {
+    cur = DATA[key];
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.set === key)));
+    $('#f1-note').textContent = cur.note; $('#f1-cap').textContent = cur.cap;
+    cur.rows.forEach(([name, macro, bin, gnn], i) => {
+      const li = rows[i]; li.classList.toggle('gnn', !!gnn);
+      li.children[0].textContent = name; li.children[1].firstChild.style.setProperty('--v', macro);
+      li.children[2].textContent = macro.toFixed(3); li.children[3].textContent = `, binary F1 ${bin.toFixed(3)}`;
+    });
+  }
+  function tipFor(li) {
+    const [name, macro, bin] = cur.rows[rows.indexOf(li)];
+    tip.textContent = `${name}: macro F1 ${macro.toFixed(3)} · binary F1 ${bin.toFixed(3)}`; tip.hidden = false;
+    const b = box.getBoundingClientRect(), r = li.getBoundingClientRect();
+    tip.style.top = (r.top - b.top - tip.offsetHeight - 4) + 'px';
+    tip.style.left = Math.max(8, Math.min(r.left - b.left + 12, b.width - tip.offsetWidth - 8)) + 'px';
+  }
+  rows.forEach(li => {
+    li.addEventListener('pointerenter', () => tipFor(li)); li.addEventListener('focus', () => tipFor(li));
+    li.addEventListener('pointerleave', () => { tip.hidden = true; }); li.addEventListener('blur', () => { tip.hidden = true; });
+  });
+  tabs.forEach(t => t.addEventListener('click', () => { tip.hidden = true; show(t.dataset.set); }));
+  show('unsw');
+})();
+
 // ---- Scroll choreography (GSAP). Skipped for reduced motion or if the CDN is unreachable, so all content stays visible. ----
 if (window.gsap && window.ScrollTrigger && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
@@ -627,12 +693,12 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
     gsap.from(h.querySelectorAll('span > span'), { yPercent: 108, stagger: .06, scrollTrigger: { trigger: h, start: 'top 94%', once: true } });
   });
   // Section parts arrive in reading order: batch keeps siblings that enter together on one stagger.
-  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, .more article > *, .timeline li, .skills > div, .cta > :not(.cta-img)', {
+  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, #gnn figure, .timeline li, .skills > div, .cta > :not(.cta-img)', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 32, stagger: .07, overwrite: true }),
   });
   // Pictures open from a slightly inset frame, tied to scroll.
-  $$('.more img, .campus img').forEach(el => gsap.fromTo(el, { clipPath: 'inset(8% 6% 8% 6% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none',
+  $$('.campus img').forEach(el => gsap.fromTo(el, { clipPath: 'inset(8% 6% 8% 6% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none',
     scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: true } }));
   gsap.fromTo('.cta-img', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.foot .name', { yPercent: 45, opacity: 0, duration: 1.4, scrollTrigger: { trigger: '.foot', start: 'top 95%', once: true } });
