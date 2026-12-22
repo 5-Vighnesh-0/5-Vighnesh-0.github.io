@@ -434,6 +434,27 @@
           <figcaption class="caption" id="f1-cap">UNSW-NB15 test set, 475,000 flows. Giving the classifier each flow's own features lifted macro F1 from 0.282 to 0.511; tree models still lead on naming the attack type.</figcaption>
         </figure>
       </article>
+
+      <article class="case" id="mcpguard" aria-labelledby="h-mcpguard" style="margin-top:clamp(96px, 14vh, 160px)">
+        <div class="case-copy">
+          <h3 id="h-mcpguard">MCP Guard</h3>
+          <p>A security gateway in Go between AI agents and the MCP servers that give them tools. It wraps any stdio MCP server and checks every message both ways: it enforces a policy, redacts leaked secrets, and blocks poisoned tool descriptions, tools that change after approval and tools that imitate another server's.</p>
+          <dl class="metrics">
+            <div><dt>attacks caught in the benchmark, with every miss listed</dt><dd><span data-count="48">48</span><sup>/80</sup></dd></div>
+            <div><dt>false positives on 500 benign tool calls</dt><dd>0<sup>/500</sup></dd></div>
+            <div><dt>median latency added per message</dt><dd><span data-count="0.12">0.12</span><sup>ms</sup></dd></div>
+            <div><dt>OWASP MCP Top 10 categories in the benchmark</dt><dd><span data-count="7">7</span></dd></div>
+          </dl>
+          <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/mcp-guard">Source code <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mcp-guard/blob/main/bench/RESULTS.md">Benchmark results</a></div>
+        </div>
+        <figure style="margin:0">
+          <div data-ui role="img" aria-label="mcpguard blocks a tool list whose description tells the model to hide things from the user, then replaces leaked AWS keys and a private key with REDACTED markers.">
+            <div class="ui-bar"><span>mcpguard run</span><span>terminal</span></div>
+<pre class="code" aria-hidden="true"><code><span class="ln"><span class="n">$</span><span class="s"></span>mcpguard run -- mockserver -preset poisoned</span><span class="ln del"><span class="n"></span><span class="s">✕</span>blocked by mcpguard: detect.description_poisoning:</span><span class="ln del"><span class="n"></span><span class="s"></span>tool "add": hiding from the user in its description</span><span class="ln"><span class="n">$</span><span class="s"></span>mcpguard run -- mockserver -preset leaky</span><span class="ln"><span class="n"></span><span class="s"></span>[default]</span><span class="ln add"><span class="n"></span><span class="s"></span>aws_access_key_id = [REDACTED:aws_access_key_id]</span><span class="ln add"><span class="n"></span><span class="s"></span>aws_secret_access_key = [REDACTED:aws_secret_key]</span><span class="ln add"><span class="n"></span><span class="s"></span>[REDACTED:private_key]</span></code></pre>
+          </div>
+          <figcaption class="caption">Real output from two of the benchmark's malicious mock servers. The attack cases were written without reading the detector code, and nothing was tuned after seeing results.</figcaption>
+        </figure>
+      </article>
     </div>
   </section>
 
