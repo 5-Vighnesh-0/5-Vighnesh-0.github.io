@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects | Vighnesh Nair">
+<meta property="og:description" content="AI agents, network security tools and an offline-first ward board, each with its stack, a measured result and, where public, the source code.">
+<meta property="og:url" content="https://5-vighnesh-0.github.io/projects.html">
+<meta property="og:image" content="https://5-vighnesh-0.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Projects | Vighnesh Nair</title>
+<meta name="description" content="Projects by Vighnesh Nair: DiffMate, SentinelStream, MailGuard Pro, Ward Downtime Board, GNN intrusion detection and MCP Guard, each with its stack, a measured result and, where public, the source code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Copied from index.html: palette, type and shared parts. Keep the two in step. */
+  :root {
+    --bg: #0a0a0b; --surface: #151517; --surface-2: #1d1d20;
+    --ink: #efeeea; --ink-soft: #a9a59f;
+    --accent: #ff5b1f; --accent-ink: #140803;
+    --display: "Big Shoulders", "Arial Narrow", sans-serif;
+    --text: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+    --small: clamp(.875rem, .85rem + .1vw, .9375rem);
+    --body: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
+    --lead: clamp(1.375rem, 1.15rem + .8vw, 1.875rem);
+    --head: clamp(3rem, 1.6rem + 5vw, 6rem);
+    --gutter: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--ink); font: 400 var(--body)/1.55 var(--text); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; overflow-x: clip; }
+  h1, h2, h3 { margin: 0; font: 800 var(--head)/.9 var(--display); letter-spacing: -.005em; text-transform: uppercase; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: 4px; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 6px var(--bg); }
+  [id] { scroll-margin-top: 88px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+  .soft { color: var(--ink-soft); }
+  .lead { font-size: var(--lead); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  p, dd, figcaption { text-wrap: pretty; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font: 600 var(--small)/1 var(--text); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background-color .25s ease, transform .2s ease; }
+  .pill i { font-style: normal; display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .pill:hover { background: #fff; }
+  .pill:hover i { transform: translateX(4px); }
+  .pill:hover i.up { transform: translate(3px, -3px); }
+  .pill:active { transform: scale(.97); }
+  .pill.hot { background: var(--accent); }
+  .pill.hot:hover { background: #ff7a45; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: fixed; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .link { padding: 10px 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: rgba(239, 238, 234, .3); transition: text-decoration-color .2s, color .2s; }
+  .link:hover { text-decoration-color: var(--accent); color: #fff; }
+
+  /* Nav: the same bar as index.html, solid from the start because there is no hero photo here. */
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter))); background: var(--bg); }
+  .top .mark { font: 800 1.6rem/1 var(--display); text-transform: uppercase; text-decoration: none; }
+  .top nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px); }
+  .top nav > a:not(.pill) { text-decoration: none; font-size: var(--small); font-weight: 600; white-space: nowrap; }
+  .top .mark, .top nav > a:not(.pill) { display: inline-block; padding: 12px 0; }
+  .top nav > a:not(.pill):hover, .top nav > a[aria-current] { color: var(--accent); }
+
+  section { padding: clamp(64px, 10vh, 120px) 0; }
+  .flush { padding-top: 0; }
+  .intro { padding-bottom: 0; }
+  .intro .wrap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+  .intro .wrap > div { max-width: 46ch; }
+  .intro .soft { margin-top: 1rem; }
+  #featured { padding-top: 32px; }
+  #featured h2 { margin-bottom: clamp(20px, 3vh, 32px); font-size: clamp(2.2rem, 1.4rem + 2vw, 3.6rem); }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(40px, 6vh, 72px); }
+  .sec-head p { max-width: 38ch; }
+
+  /* The wheel: hidden until the script runs, so without JavaScript every project below is shown in full.
+     --r is the wheel's radius. The height term keeps the whole wheel (2r + 150px) on screen below the 88px header and the
+     section's 32px top padding when #featured is scrolled to the top: 88 + 32 + 2r + 150 <= 100svh. */
+  .wheel { --r: clamp(170px, min(17vw, 50svh - 140px), 250px); position: relative; width: calc(var(--r) * 2 + 140px); height: calc(var(--r) * 2 + 150px); }
+  .rim, .spokes { position: absolute; left: 50%; top: 60px; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-left: calc(var(--r) * -1); border-radius: 50%; }
+  .rim { border: 1px solid rgba(239, 238, 234, .14); }
+  /* One spoke per project, starting at 3 o'clock; it turns with the tabs. */
+  .spokes { background: repeating-conic-gradient(from 89.8deg, rgba(239, 238, 234, .12) 0 .4deg, transparent .4deg 60deg); -webkit-mask-image: radial-gradient(closest-side, transparent 58%, #000 59%); mask-image: radial-gradient(closest-side, transparent 58%, #000 59%); transform: rotate(var(--rot, 0deg)); transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+  .pointer { position: absolute; left: calc(50% + var(--r) + 38px); top: calc(var(--r) + 60px); border: 9px solid transparent; border-left: 0; border-right: 12px solid var(--accent); transform: translateY(-50%); }
+  .ring { margin: 0; padding: 0; }
+  /* Each tab starts at the wheel's centre (its mark's centre, 34px down) and is pushed out along angle --a; changing --a swings it round the rim, upright. */
+  .ring [role="tab"] { --a: 0deg; position: absolute; left: 50%; top: calc(var(--r) + 60px); width: 132px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px; border: 0; border-radius: 14px; background: none; color: var(--ink-soft); font: 600 var(--small)/1.25 var(--text); text-align: center; cursor: pointer; transform: translate(-50%, -34px) rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1)); transition: transform .6s cubic-bezier(.65, 0, .35, 1), color .2s; }
+  .ring .mk { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(239, 238, 234, .2); background: var(--surface); color: var(--ink); font: 800 1.25rem/1 var(--display); text-transform: uppercase; transition: background-color .3s, color .3s, border-color .3s; }
+  .ring .nm { padding: 0 4px; border-radius: 4px; background: var(--bg); } /* keeps the rim and spokes from running through a label */
+  .ring [role="tab"]:hover, .ring [aria-selected="true"] { color: var(--ink); }
+  .ring [aria-selected="true"] .mk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .readout { position: absolute; left: 50%; top: calc(var(--r) + 60px); width: calc(var(--r) * 1.05); margin: 0; transform: translate(-50%, -50%); text-align: center; }
+  .readout b { display: block; font: 800 calc(var(--r) * .17)/.9 var(--display); text-transform: uppercase; text-wrap: balance; }
+  .readout span { display: block; margin-top: .6rem; font-size: var(--small); color: var(--ink-soft); }
+  @media (min-width: 1024px) {
+    /* Wheel on the left, the open project on the right; the wheel stays put while the panel scrolls. */
+    .js .feat-body { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(32px, 3.5vw, 56px); align-items: start; }
+    .js .dial { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 88px; }
+    .js #featured h2 { grid-column: 2; grid-row: 1; margin-bottom: 12px; font: 600 var(--small)/1.4 var(--text); letter-spacing: .08em; color: var(--ink-soft); } /* a label over the panel, so it does not read as part of the project's name */
+    .js .proj { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; gap: 0; padding: 0; }
+    .js .proj .copy { display: contents; } /* lets heading and summary sit above the image */
+    .js .proj h3, .js .proj .lead { order: -2; }
+    .js .proj figure { order: -1; margin-top: 1.4rem; }
+    .js .proj h3 { font-size: clamp(2.4rem, 1.4rem + 1.8vw, 3.6rem); } /* the panel column is narrower than a full case study */
+  }
+  @media (max-width: 1023px) {
+    /* Too narrow for the wheel: the same tabs become a row that scrolls sideways inside itself. */
+    .wheel { width: auto; height: auto; }
+    .rim, .spokes, .pointer, .readout { display: none; }
+    .ring .nm { padding: 0; background: none; }
+    .ring { display: flex; gap: 8px; overflow-x: auto; padding: 12px; margin: 0 -12px; scroll-padding: 0 12px; } /* 12px: room for the 11px focus ring */
+    .ring [role="tab"] { position: static; flex: 0 0 auto; width: auto; flex-direction: row; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--surface); transform: none; transition: color .2s; white-space: nowrap; }
+    .ring .mk { width: 36px; height: 36px; font-size: 1rem; }
+    .js .proj { scroll-margin-top: 160px; } /* 88px header + the 72px pill row (48px pill, 12px padding each side), so a deep link or a pick still shows the row */
+  }
+
+  /* One project, in full. The copy comes first in the source; on the stacked layouts the image is shown first. */
+  .proj { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 64px); align-items: start; padding: 48px 0 0; }
+  .proj figure { order: -1; margin: 0; }
+  .proj + .proj { margin-top: clamp(48px, 8vh, 96px); }
+  .js .proj + .proj { margin-top: 0; }
+  .proj[hidden] { display: none; }
+  .proj > * { min-width: 0; }
+  .frame { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 18px; background: var(--surface); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; color: transparent; }
+  .frame.light { background: #f4f3ef; }
+  .frame.light img { object-fit: contain; }
+  .caption { margin-top: 12px; font-size: var(--small); color: var(--ink-soft); }
+  .proj h3 { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.2rem); }
+  .proj .lead { margin-top: 1rem; font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); }
+  .proj .lead + p { margin-top: 1rem; }
+  .info { display: grid; gap: 18px; margin: 1.6rem 0 0; }
+  .info dt { font-size: var(--small); color: var(--ink-soft); }
+  .info dd { margin: .2rem 0 0; }
+  .num { display: block; font: 800 clamp(2.8rem, 1.8rem + 2.6vw, 4.2rem)/.9 var(--display); font-variant-numeric: tabular-nums; }
+  .num sup { color: var(--accent); font-size: .5em; vertical-align: top; margin-left: 2px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 1.8rem; }
+  .links .soft { font-size: var(--small); }
+  @media (prefers-reduced-motion: no-preference) { .js .proj:not([hidden]) { animation: rise .5s ease-out; } }
+  @keyframes rise { from { opacity: 0; } } /* opacity only: a transform would make every scroll to the panel land off by its offset */
+
+  /* More projects: a plain list. */
+  .more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+  .more li { display: flex; flex-direction: column; gap: .6rem; padding: 28px; border-radius: 18px; background: var(--surface); }
+  .more h3 { font-size: clamp(1.8rem, 1.4rem + 1vw, 2.4rem); }
+  .more .soft { font-size: var(--small); }
+  .more .link { margin-top: auto; align-self: start; }
+
+  .foot { padding: clamp(64px, 10vh, 120px) 0 28px; }
+  .foot .name { font: 800 clamp(2.6rem, 13vw, 13rem)/.86 var(--display); white-space: nowrap; text-transform: uppercase; letter-spacing: -.01em; }
+  .foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 28px; font-size: var(--small); color: var(--ink-soft); }
+  .foot .row a { color: var(--ink); }
+
+  @media (max-width: 899px) {
+    .top nav > a:not(.pill):not([href="index.html"]) { display: none; }
+    .proj { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .top { gap: 12px; }
+    .top .mark { font-size: 1.3rem; white-space: nowrap; }
+    .top nav { gap: 14px; }
+    .top .pill { min-height: 40px; padding: 0 16px; white-space: nowrap; }
+    .top .pill i { display: none; }
+  }
+  @media (max-width: 374px) { .top .mark { font-size: 1.15rem; } .top nav { gap: 10px; } .top .pill { padding: 0 12px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pill, .pill i, .ring [role="tab"], .ring .mk, .spokes { transition: none; }
+  }
+  @media (forced-colors: active) { .ring [aria-selected="true"] { border: 3px solid Highlight; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#featured">Skip to content</a>
+<header class="top">
+  <a class="mark" href="index.html">Vighnesh Nair</a>
+  <nav aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="resume.pdf">Résumé</a>
+    <a class="pill" href="index.html#contact">Get in touch <i aria-hidden="true">→</i></a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro" aria-labelledby="h-page">
+    <div class="wrap">
+      <h1 id="h-page">Projects</h1>
+      <div>
+        <p class="lead">What I've built, what it runs on, one measured result each, and where the code lives.</p>
+        <p class="soft">The six featured projects are the ones on the <a class="link" href="index.html#work">main page</a>, shorter. Every number comes from that page or the project's own repo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" aria-labelledby="h-featured">
+    <div class="wrap">
+      <div class="feat-body">
+        <h2 id="h-featured">Featured</h2>
+        <div class="dial" id="dial" hidden>
+          <div class="wheel">
+            <div class="rim" aria-hidden="true"></div>
+            <div class="spokes" aria-hidden="true"></div>
+            <span class="pointer" aria-hidden="true"></span>
+            <p class="readout" aria-hidden="true"><b id="readout-name">DiffMate</b><span>Pick a project</span></p>
+            <div class="ring" role="tablist" aria-label="Featured projects" id="ring" tabindex="-1"><!-- -1: Firefox would make the scrolling row its own Tab stop -->
+              <button type="button" role="tab" id="tab-diffmate" aria-controls="diffmate" aria-selected="true"><span class="mk" aria-hidden="true">DM</span><span class="nm">DiffMate</span></button>
+              <button type="button" role="tab" id="tab-sentinel" aria-controls="sentinel" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">SS</span><span class="nm">SentinelStream</span></button>
+              <button type="button" role="tab" id="tab-mailguard" aria-controls="mailguard" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">MG</span><span class="nm">MailGuard Pro</span></button>
+              <button type="button" role="tab" id="tab-ward" aria-controls="ward" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">WD</span><span class="nm">Ward Downtime Board</span></button>
+              <button type="button" role="tab" id="tab-gnn" aria-controls="gnn" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">GN</span><span class="nm">GNN intrusion detection</span></button>
+              <button type="button" role="tab" id="tab-mcpguard" aria-controls="mcpguard" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">MC</span><span class="nm">MCP Guard</span></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="proj" id="diffmate" aria-labelledby="h-diffmate">
+          <div class="copy">
+            <h3 id="h-diffmate">DiffMate</h3>
+            <p class="lead">A GitHub App that reviews pull requests with an LLM agent.</p>
+            <p>It leaves at most five inline comments, only where it finds a likely bug or security problem. It was measured on 60 pull requests from 10 open-source projects, with 12 held back for scoring, and resisted 8 of 8 planted prompt-injection attacks. It runs on free tiers for $0 a month.</p>
+            <dl class="info">
+              <div><dt>Stack</dt><dd>Python, FastAPI, Redis, PostgreSQL, Gemini Flash Lite, React, TypeScript</dd></div>
+              <div><dt>Headline result</dt><dd><span class="num">100<sup>%</sup></span>precision on 12 held-out pull requests: every comment it posted was right (recall 60%; linters alone 10%)</dd></div>
+            </dl>
+            <!-- Live site https://diffmate-kgzb.onrender.com left out: Render reported "This service has been suspended" on 2026-12-23. -->
+            <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/diffmate">Source code <i class="up" aria-hidden="true">↗</i></a></div>
+          </div>
+          <figure>
+            <div class="frame"><img src="assets/projects/diffmate-review.jpg" alt="DiffMate's landing page replaying a recorded review: a timeline of webhook and AI steps, the pull request diff where the loop now starts at index 1, DiffMate's bug comment on line 8, and the agent's read-only tool calls" width="1200" height="750" loading="lazy"></div>
+            <figcaption class="caption">DiffMate's landing page replaying a recorded review (AI step times estimated within the real total).</figcaption>
+          </figure>
+        </section>
+
+        <section class="proj" id="sentinel" aria-labelledby="h-sentinel">
+          <div class="copy">
+            <h3 id="h-sentinel">SentinelStream</h3>
+            <p class="lead">Real-time network intrusion detection on a single laptop CPU.</p>
+            <p>It captures live traffic or reads a PCAP, groups packets into flows, and scores each flow with a Random Forest and an Isolation Forest. A port-scan rule fires when one source touches 20 or more targets in 10 seconds. Alerts stream to a React dashboard over WebSocket, with no cloud, paid APIs or GPU.</p>
+            <dl class="info">
+              <div><dt>Stack</dt><dd>Python, Scapy, scikit-learn, FastAPI, WebSocket, React</dd></div>
+              <div><dt>Headline result</dt><dd><span class="num">0.96</span>F1 score for spotting attacks in unseen CICIDS2017 traffic, at a median 4 ms per flow</dd></div>
+            </dl>
+            <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/sentinelstream">Source code <i class="up" aria-hidden="true">↗</i></a></div>
+          </div>
+          <figure>
+            <div class="frame"><img src="assets/projects/sentinelstream-dashboard.jpg" alt="SentinelStream dashboard: an In effect now strip with two High alerts, a live feed of loopback alerts with per-detector evidence and countdowns, a packets-per-second chart and attack-type counts" width="1200" height="750" loading="lazy"></div>
+            <figcaption class="caption">The dashboard in demo mode, from the project's README.</figcaption>
+          </figure>
+        </section>
+
+        <section class="proj" id="mailguard" aria-labelledby="h-mailguard">
+          <div class="copy">
+            <h3 id="h-mailguard">MailGuard Pro</h3>
+            <p class="lead">An email security analyzer for SPF, DKIM, DMARC, MX and blocklists.</p>
+            <p>Give it a domain and it reads public DNS the way a receiving mail server would. It returns a 0 to 100 score, the exact records to publish and a step-by-step DMARC rollout plan. A separate message check triages a pasted email.</p>
+            <dl class="info">
+              <div><dt>Stack</dt><dd>Flask, dnspython, SQLAlchemy, React, TypeScript. 201 tests.</dd></div>
+              <div><dt>Headline result</dt><dd><span class="num">100<sup>%</sup></span>of facts matched the independent checkdmarc reference on 20 live domains, with 0 false alarms on 18 clean control domains</dd></div>
+            </dl>
+            <div class="links"><a class="pill hot" href="https://mailguardpro.site">Live site <i class="up" aria-hidden="true">↗</i></a><span class="soft">Source in a private repo.</span></div>
+          </div>
+          <figure>
+            <div class="frame"><img src="assets/mailguard-report.jpg" alt="MailGuard Pro's report for github.com: 89 out of 100, grade B, with SPF, DKIM, DMARC and MX all passing" width="1400" height="769" loading="lazy"></div>
+            <figcaption class="caption">A report for github.com, captured from the site.</figcaption>
+          </figure>
+        </section>
+
+        <section class="proj" id="ward" aria-labelledby="h-ward">
+          <div class="copy">
+            <h3 id="h-ward">Ward Downtime Board</h3>
+            <p class="lead">An offline-first bed board for hospital wards.</p>
+            <p>When the EHR or the network goes down, tablets keep admitting, moving and discharging patients, then merge safely once the ward server is back. Every change is a signed, hash-chained event, and two admits into one bed open a conflict for a charge nurse instead of overwriting each other. Synthetic data only: a portfolio project, not for real patients.</p>
+            <dl class="info">
+              <div><dt>Stack</dt><dd>TypeScript, React 19 PWA, Fastify, PostgreSQL</dd></div>
+              <div><dt>Headline result</dt><dd><span class="num">20</span>simulated tablets under seeded partitions and crashes, all ending on the same board</dd></div>
+            </dl>
+            <div class="links"><a class="pill hot" href="https://ward-downtime.vercel.app">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/ward-downtime">Source code</a></div>
+          </div>
+          <figure>
+            <div class="frame light"><img src="assets/ward/board-offline.png" alt="Ward board on a tablet that is offline: an overview of how full the ward is, free beds, what needs attention and recent activity, then bed tiles with confirmed patients, an admit to bed 6 not sent yet, a conflict on bed 4, and task and note counts" width="1180" height="820" loading="lazy"></div>
+            <figcaption class="caption">A tablet that has lost the network keeps working. Made-up names: synthetic data only.</figcaption>
+          </figure>
+        </section>
+
+        <section class="proj" id="gnn" aria-labelledby="h-gnn">
+          <div class="copy">
+            <h3 id="h-gnn">GNN intrusion detection</h3>
+            <p class="lead">Intrusion detection that models network traffic as a graph.</p>
+            <p>Hosts are nodes and flows are edges, and every flow is classified with E-GraphSAGE plus an attention-based extension. It was compared against Random Forest, XGBoost and an MLP on NF-UNSW-NB15-v2 and NF-CICIDS2018-v3, with an LLM layer that explains each alert in plain language. A four-person team project, 2026.</p>
+            <dl class="info">
+              <div><dt>Stack</dt><dd>E-GraphSAGE with attention; Random Forest, XGBoost and MLP baselines; an LLM explanation layer</dd></div>
+              <div><dt>Headline result</dt><dd><span class="num">0.953</span>binary F1 on UNSW-NB15 (attack vs. benign), level with Random Forest</dd></div>
+            </dl>
+            <div class="links"><a class="pill" href="https://krishnaink.github.io/Graph-Based-Network-Intrusion-Detection/">Project page <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/krishnaink/Graph-Based-Network-Intrusion-Detection">Source code</a></div>
+          </div>
+          <figure>
+            <div class="frame"><img src="assets/gen-graph.jpg" alt="Illustration: brass spheres joined by thin rods, a graph of nodes and edges lit orange against a dark background" width="1400" height="1050" loading="lazy"></div>
+            <figcaption class="caption">Illustration, not a screenshot: hosts as nodes, flows as edges.</figcaption>
+          </figure>
+        </section>
+
+        <section class="proj" id="mcpguard" aria-labelledby="h-mcpguard">
+          <div class="copy">
+            <h3 id="h-mcpguard">MCP Guard</h3>
+            <p class="lead">A security gateway in Go between AI agents and the MCP servers that give them tools.</p>
+            <p>It wraps any stdio MCP server and checks every message both ways. It enforces a policy, redacts leaked secrets, and blocks poisoned tool descriptions, tools that change after approval and tools that imitate another server's.</p>
+            <dl class="info">
+              <div><dt>Stack</dt><dd>Go</dd></div>
+              <div><dt>Headline result</dt><dd><span class="num">48<sup>/80</sup></span>attacks caught in the benchmark, with 0 false positives on 500 benign tool calls and every miss listed</dd></div>
+            </dl>
+            <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/mcp-guard">Source code <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mcp-guard/blob/main/bench/RESULTS.md">Benchmark results</a></div>
+          </div>
+          <figure>
+            <div class="frame"><img src="assets/projects/mcp-guard-demo.jpg" alt="Terminal output from MCP Guard's demo: a leaky mock server's example AWS keys printed without the guard, replaced by REDACTED markers with it, then the benchmark summary: 48 of 80 attacks detected and 0 of 500 false positives on benign calls" width="1200" height="750" loading="lazy"></div>
+            <figcaption class="caption">From the README's demo; every command in it is real.</figcaption>
+          </figure>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="flush" aria-labelledby="h-more">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-more">More projects</h2><p>Smaller public repos.</p></div>
+      <ul class="more">
+        <li><h3>Saarthi</h3><p>A transit PWA for Bengaluru's BMTC buses and Namma Metro: route search, a live vehicle map fed over WebSocket, and tickets.</p><p class="soft">Next.js, React, TypeScript, MapLibre, Capacitor</p><a class="link" href="https://github.com/5-Vighnesh-0/saarthi-app">Source code</a></li>
+        <li><h3>Collab DB</h3><p>A local-network collaborative database with real-time WebSocket sync, a REST API and automatic backups.</p><p class="soft">Python, FastAPI, SQLite, WebSocket</p><a class="link" href="https://github.com/5-Vighnesh-0/collab-db">Source code</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="foot">
+    <p class="name" aria-hidden="true">Vighnesh Nair</p>
+    <div class="row">
+      <span>Vighnesh Nair, Alexandria, VA, 2026</span>
+      <span><a href="index.html">Main site</a> &nbsp; <a href="resume.pdf">Résumé</a> &nbsp; <a href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a> &nbsp; <a href="https://github.com/5-Vighnesh-0">GitHub</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+{ // block scope: keeps these names off window
+// The wheel: real tabs over the project panels. Without this script all six panels simply stay open, stacked.
+const tabs = [...document.querySelectorAll('#ring [role="tab"]')];
+const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+const STEP = 360 / tabs.length; // 60deg between projects
+const wheel = document.querySelector('.wheel');
+const readout = document.getElementById('readout-name');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const narrow = matchMedia('(max-width: 1023px)'); // the pill row
+const header = document.querySelector('.top');
+let rot = 0; // the wheel's total turn so far; it keeps growing so every spin can take the short way round
+document.documentElement.classList.add('js');
+document.getElementById('dial').hidden = false;
+panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = 0; });
+
+const select = i => {
+  rot += ((-i * STEP - rot) % 360 + 540) % 360 - 180; // shortest turn that brings tab i to the pointer at 3 o'clock
+  wheel.style.setProperty('--rot', rot + 'deg');
+  tabs.forEach((t, k) => {
+    const on = k === i;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    t.style.setProperty('--a', k * STEP + rot + 'deg');
+    panels[k].hidden = !on;
+  });
+  readout.textContent = tabs[i].querySelector('.nm').textContent;
+};
+
+// Show the chosen project: scroll the pill row (not the page) so the whole pill shows, and when the panel's top is
+// above the screen, the focused pill is hidden, or for a deep link, scroll the panel to the top (its scroll-margin
+// keeps the header, and on narrow screens the pill row, above it).
+const ring = document.getElementById('ring');
+const reveal = (i, behavior, toTop) => {
+  if (narrow.matches) {
+    const r = ring.getBoundingClientRect(), c = tabs[i].getBoundingClientRect(), pad = parseFloat(getComputedStyle(ring).paddingLeft);
+    const dx = c.left < r.left + pad ? c.left - r.left - pad : c.right > r.right - pad ? c.right - r.right + pad : 0;
+    if (dx) ring.scrollBy({ left: dx, behavior });
+    if (c.top < header.offsetHeight || c.bottom > innerHeight) toTop = true;
+  }
+  if (toTop || panels[i].getBoundingClientRect().top < header.offsetHeight) panels[i].scrollIntoView({ block: 'start', behavior });
+};
+const motion = () => (reduced.matches ? 'auto' : 'smooth');
+
+// A pick by the user; if the address already names a project, keep it in step (no new history entry).
+const pick = i => {
+  select(i);
+  if (panels.some(p => '#' + p.id === location.hash)) history.replaceState(null, '', '#' + panels[i].id);
+  reveal(i, motion(), false);
+};
+
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => pick(i));
+  t.addEventListener('keydown', e => {
+    const n = tabs.length;
+    const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    tabs[next].focus({ preventScroll: true });
+    pick(next);
+  });
+});
+
+// Deep links: projects.html#ward opens Ward.
+const fromHash = behavior => {
+  const i = panels.findIndex(p => '#' + p.id === location.hash);
+  if (i < 0) return false;
+  select(i);
+  reveal(i, behavior, true);
+  return true;
+};
+addEventListener('hashchange', () => fromHash(motion()));
+if (!fromHash('auto')) select(0);
+// pill widths change when the web fonts arrive, so line the row up again once the page has loaded
+addEventListener('load', () => fromHash('auto'), { once: true });
+}
+</script>
+</body>
+</html>
