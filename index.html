@@ -163,12 +163,20 @@
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
   .alert strong { font-weight: 600; }
 
+  /* Ward Downtime: full width, so the work section does not zigzag five times. */
+  .case.wide { grid-template-columns: 1fr; gap: clamp(28px, 4vw, 48px); }
+  .case.wide .case-copy { display: grid; grid-template-columns: 5fr 6fr; grid-template-areas: "h m" "p m" "l m"; gap: 0 clamp(32px, 6vw, 96px); align-items: start; }
+  .case.wide h3 { grid-area: h; } .case.wide .case-copy > p { grid-area: p; } .case.wide .links { grid-area: l; }
+  .case.wide .metrics { grid-area: m; margin-top: .4rem; }
+  .case.wide figure { width: 100%; max-width: 960px; margin-left: auto !important; } /* the whole screen fits in one viewport */
+  .ward-shot { position: relative; aspect-ratio: 1180 / 820; background: #f4f3ef; }
+  .ward-shot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; color: transparent; }
   /* GNN results: one bar per model, macro F1 on a fixed 0-1 scale. */
   .f1 { position: relative; }
-  .f1-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 6px; }
-  .f1-tab { min-height: 38px; padding: 0 15px; border: 1px solid rgba(239, 238, 234, .18); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 600 var(--small)/1 var(--text); cursor: pointer; }
-  .f1-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .f1-tab:focus-visible, .f1-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 6px; }
+  .tab { min-height: 38px; padding: 0 15px; border: 1px solid rgba(239, 238, 234, .18); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 600 var(--small)/1 var(--text); cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .tab:focus-visible, .f1-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .f1-rows { list-style: none; margin: 0; padding: 12px 18px 0; display: grid; gap: 6px; }
   .f1-row, .f1-axis { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.2rem; align-items: center; gap: 12px; }
   .f1-row { padding: 6px 0; border-radius: 6px; }
@@ -238,6 +246,7 @@
     .stats { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
     .about .wrap, .case, .case.flip, .xp-grid { grid-template-columns: 1fr; }
     .case.flip .case-copy { order: 0; }
+    .case.wide .case-copy { grid-template-columns: 1fr; grid-template-areas: "h" "p" "m" "l"; }
     .campus img { aspect-ratio: 16 / 10; }
     .skills { grid-template-columns: 1fr 1fr; }
     .cta-img { position: static; height: auto; aspect-ratio: 16 / 10; margin-bottom: 28px; border-radius: 18px; object-position: 75% 30%; }
@@ -324,7 +333,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h-work" class="reveal">Selected work</h2>
-        <p>Three shipped projects, each measured against held-out data or an independent reference, and one team research project.</p>
+        <p>Three shipped projects measured against held-out data or an independent reference, an offline-first system tested under network faults, and one team research project.</p>
       </div>
 
       <article class="case" id="diffmate" aria-labelledby="h-diffmate">
@@ -404,6 +413,33 @@
         </figure>
       </article>
 
+      <article class="case wide" id="ward" aria-labelledby="h-ward" style="margin-top:clamp(96px, 14vh, 160px)">
+        <div class="case-copy">
+          <h3 id="h-ward">Ward Downtime Board</h3>
+          <p>An offline-first bed board for hospital wards. When the EHR or the network goes down, tablets keep admitting, moving and discharging patients, then merge safely once the ward server is back. Every change is a signed, hash-chained event, every device replays the same log to the same board, and two admits into one bed open a conflict for a charge nurse instead of overwriting each other. The board opens with a ward overview (how full, free beds, what needs attention, recent changes), bed tiles show time in bed, notes and late tasks, and an admin can set the hospital's name, logo and colour.</p>
+          <dl class="metrics">
+            <div><dt>simulated tablets under seeded partitions and crashes, all ending on the same board</dt><dd><span data-count="20">20</span></dd></div>
+            <div><dt>nightly property-test runs: any order of events across devices gives the same board</dt><dd><span data-count="20">20</span><sup>K</sup></dd></div>
+            <div><dt>browsers in the end-to-end tests: Chromium, Firefox and WebKit</dt><dd><span data-count="3">3</span></dd></div>
+            <div><dt>network-fault scenarios run through Toxiproxy: drops, latency, resets and restarts</dt><dd><span data-count="5">5</span></dd></div>
+          </dl>
+          <div class="links"><a class="pill" href="https://ward-downtime.vercel.app">Live demo <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/ward-downtime">Source code</a><span class="soft">One tap to try it as a nurse, charge nurse or admin; the demo resets nightly. TypeScript, React 19 PWA, Fastify, PostgreSQL. Synthetic data only: a portfolio project, not for real patients.</span></div>
+        </div>
+        <figure style="margin:0">
+          <div data-ui>
+            <div class="ui-bar"><span>Ward board, iPad landscape</span><span>made-up names</span></div>
+            <div class="tabs" role="group" aria-label="Screen">
+              <button type="button" class="tab" aria-pressed="true" data-shot="board-offline">Offline board</button>
+              <button type="button" class="tab" aria-pressed="false" data-shot="bed-sheet">Bed sheet</button>
+              <button type="button" class="tab" aria-pressed="false" data-shot="resolve-conflict">Conflict</button>
+              <button type="button" class="tab" aria-pressed="false" data-shot="my-changes">My changes</button>
+            </div>
+            <div class="ward-shot"><img id="ward-img" src="assets/ward/board-offline.png" alt="Ward board on a tablet that is offline: an overview of how full the ward is, free beds, what needs attention and recent activity, then bed tiles with confirmed patients, an admit to bed 6 not sent yet, a conflict on bed 4, and task and note counts" width="1180" height="820" loading="lazy"></div>
+          </div>
+          <figcaption class="caption" id="ward-cap">A tablet that has lost the network keeps working. The admit to bed 6 is saved on the tablet and marked Not sent until the ward server confirms it; bed 4 was admitted on two offline tablets, so it waits for the charge nurse.</figcaption>
+        </figure>
+      </article>
+
       <article class="case flip" id="gnn" aria-labelledby="h-gnn" style="margin-top:clamp(96px, 14vh, 160px)">
         <div class="case-copy">
           <h3 id="h-gnn">GNN intrusion detection</h3>
@@ -419,9 +455,9 @@
         <figure style="margin:0">
           <div data-ui class="f1">
             <div class="ui-bar"><span>Macro F1 by attack type, test set</span><span id="f1-note">GNN bars: 3-seed means</span></div>
-            <div class="f1-tabs" role="group" aria-label="Dataset">
-              <button type="button" class="f1-tab" aria-pressed="true" data-set="unsw">UNSW-NB15</button>
-              <button type="button" class="f1-tab" aria-pressed="false" data-set="cic">CIC-IDS2018</button>
+            <div class="tabs" role="group" aria-label="Dataset">
+              <button type="button" class="tab" aria-pressed="true" data-set="unsw">UNSW-NB15</button>
+              <button type="button" class="tab" aria-pressed="false" data-set="cic">CIC-IDS2018</button>
             </div>
             <ul class="f1-rows" id="f1-rows" aria-live="polite"></ul>
             <div class="f1-axis" aria-hidden="true"><span></span><span class="f1-ticks"><span>0</span><span>0.5</span><span>1</span></span><span></span></div>
@@ -655,7 +691,7 @@ new IntersectionObserver(([e], io) => {
     cic: { note: 'All bars: 3-seed means', cap: 'CIC-IDS2018 episode split, test set of 4,475,000 flows. The attention GNN ties Random Forest within seed noise; the baselines trained on 300,000 to 500,000 flows, the GNN on all 13.3 million.',
       rows: [['E-GraphSAGE', .651, .939, 1], ['E-GraphSAGE + attention', .672, .931, 1], ['Random Forest', .666, .962, 0], ['XGBoost', .639, .956, 0], ['MLP', .624, .953, 0]] },
   };
-  const list = $('#f1-rows'), tip = $('#f1-tip'), box = list.closest('.f1'), tabs = $$('.f1-tab');
+  const list = $('#f1-rows'), tip = $('#f1-tip'), box = list.closest('.f1'), tabs = $$('.f1 .tab');
   const rows = DATA.unsw.rows.map(() => {
     const li = document.createElement('li'); li.className = 'f1-row'; li.tabIndex = 0;
     li.innerHTML = '<span class="f1-name"></span><span class="f1-track"><span class="f1-bar"></span></span><span class="f1-val"></span><span class="sr"></span>';
@@ -685,6 +721,22 @@ new IntersectionObserver(([e], io) => {
   });
   tabs.forEach(t => t.addEventListener('click', () => { tip.hidden = true; show(t.dataset.set); }));
   show('unsw');
+})();
+
+// ---- Ward Downtime: four real screens from the app, one at a time. ----
+(function ward() {
+  const SHOTS = {
+    'board-offline': { w: 1180, h: 820, alt: 'Ward board on a tablet that is offline: an overview of how full the ward is, free beds, what needs attention and recent activity, then bed tiles with confirmed patients, an admit to bed 6 not sent yet, a conflict on bed 4, and task and note counts', cap: 'A tablet that has lost the network keeps working. The admit to bed 6 is saved on the tablet and marked Not sent until the ward server confirms it; bed 4 was admitted on two offline tablets, so it waits for the charge nurse.' },
+    'bed-sheet': { w: 468, h: 697, alt: 'Bed side panel on the Tasks tab with an overdue task, a second task, and a Notes tab', cap: 'The bed sheet: tasks and shift handoff notes for one bed, with an overdue task flagged. Free text refuses anything shaped like a patient identifier.' },
+    'resolve-conflict': { w: 1180, h: 820, alt: 'Dialog confirming which patient stays in bed 4; the other moves to Unplaced', cap: 'Two admits into one bed are never silently overwritten. The charge nurse keeps one patient in bed 4 and the other moves to Unplaced; the losing event stays in the log.' },
+    'my-changes': { w: 1180, h: 820, alt: 'My changes screen listing a pending admit, with the option to save unsynced changes to an encrypted file', cap: 'Changes this tablet has not yet had confirmed, with the option to save them to an encrypted file if the outage runs long.' },
+  };
+  const img = $('#ward-img'), cap = $('#ward-cap'), tabs = $$('#ward .tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const s = SHOTS[t.dataset.shot];
+    tabs.forEach(b => b.setAttribute('aria-pressed', String(b === t)));
+    img.src = `assets/ward/${t.dataset.shot}.png`; img.width = s.w; img.height = s.h; img.alt = s.alt; cap.textContent = s.cap;
+  }));
 })();
 
 // ---- Scroll choreography (GSAP). Skipped for reduced motion or if the CDN is unreachable, so all content stays visible. ----
@@ -732,7 +784,7 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
     gsap.from(h.querySelectorAll('span > span'), { yPercent: 108, stagger: .06, scrollTrigger: { trigger: h, start: 'top 94%', once: true } });
   });
   // Section parts arrive in reading order: batch keeps siblings that enter together on one stagger.
-  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, #gnn figure, .timeline li, .skills > div, .cta > :not(.cta-img)', {
+  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, #ward figure, #gnn figure, .timeline li, .skills > div, .cta > :not(.cta-img)', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 32, stagger: .07, overwrite: true }),
   });
