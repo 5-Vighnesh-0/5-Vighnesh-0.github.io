@@ -239,7 +239,7 @@
   }
   @media (max-width: 899px) {
     section { padding: 88px 0; }
-    .top nav > a:not(.pill):not([href="#work"]) { display: none; }
+    .top nav > a:not(.pill):not([href="#work"]):not([href="projects.html"]) { display: none; }
     .hero { justify-content: flex-start; padding-top: 88px; }
     .portrait { position: relative; inset: auto; height: 56svh; margin: 0 0 -14svh; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } /* taste-skill-ignore: fades the phone photo into the page */
     .facts { grid-template-columns: 1fr; gap: 16px; }
@@ -259,10 +259,11 @@
     .top nav { gap: 14px; }
     .top .pill { min-height: 40px; padding: 0 16px; white-space: nowrap; }
     .top .pill i { display: none; }
+    .top nav > a[href="#work"] { display: none; } /* room for one link: the Projects page; Work is a scroll away */
     .skills { grid-template-columns: 1fr; }
     pre.code { font-size: 13px; }
   }
-  @media (max-width: 359px) { .top .mark { font-size: 1.15rem; } .top nav { gap: 10px; } .top .pill { padding: 0 12px; } }
+  @media (max-width: 374px) { .top .mark { font-size: 1.15rem; } .top nav { gap: 10px; } .top .pill { padding: 0 12px; } .top nav > a[href="projects.html"] { display: none; } .top nav > a[href="#work"] { display: inline-block; } } /* too narrow for Projects: keep Work as before */
   @media (prefers-reduced-motion: reduce) {
     .pill, .pill i, .alert, .meter-fill, .f1-bar { transition: none; }
   }
@@ -273,9 +274,10 @@
 <!-- Content: edit the text directly in the HTML below. -->
 <header class="top" id="topbar">
   <a class="mark" href="#top">Vighnesh Nair</a>
-  <nav aria-label="Sections">
+  <nav aria-label="Site">
     <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="projects.html">Projects</a>
     <a href="#experience">Experience</a>
     <a href="resume.pdf">Résumé</a>
     <a class="pill" href="#contact">Get in touch <i aria-hidden="true">→</i></a>
@@ -547,7 +549,7 @@
         <p class="name" aria-hidden="true">Vighnesh Nair</p>
         <div class="row">
           <span>Vighnesh Nair, Alexandria, VA, 2026</span>
-          <span><a href="resume.pdf">Résumé</a> &nbsp; <a href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a> &nbsp; <a href="#top">Back to top</a></span>
+          <span><a href="projects.html">Projects</a> &nbsp; <a href="resume.pdf">Résumé</a> &nbsp; <a href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a> &nbsp; <a href="#top">Back to top</a></span>
         </div>
       </footer>
     </div>
