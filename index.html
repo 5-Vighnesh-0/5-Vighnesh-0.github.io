@@ -178,6 +178,7 @@
   @media (min-width: 1024px) and (min-height: 840px) {
     .proj { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
     .proj figure, .txt { margin-top: 24px; }
+    .js .proj .frame { max-width: 64svh; } /* 16/10 frame at most 40svh tall, so Work still fits one screen when wide */
     .res, .proj .links { margin-top: 22px; }
   }
   @media (max-width: 1023px) { /* the wheel's centre moves above the screen: only its lowest arc shows, and the open project is at 6 o'clock */
