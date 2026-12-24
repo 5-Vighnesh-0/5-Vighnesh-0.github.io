@@ -27,12 +27,12 @@
     --accent: #ff5b1f; --accent-ink: #140803; --field: #8f2c0b;
     --display: "Big Shoulders", "Arial Narrow", sans-serif;
     --text: "Public Sans", ui-sans-serif, system-ui, sans-serif;
-    --code: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; /* taste-skill-ignore: real code blocks only */
     --small: clamp(.875rem, .85rem + .1vw, .9375rem);
     --body: clamp(1.0625rem, 1rem + .25vw, 1.1875rem);
     --lead: clamp(1.375rem, 1.15rem + .8vw, 1.875rem);
     --head: clamp(3rem, 1.6rem + 5vw, 6rem);
-    --gutter: clamp(20px, 4vw, 56px);
+    --gutter: clamp(24px, 7vw, 96px);
+    --clear: max(88px, 4.6em); /* clears the fixed header: 88px, and more when text is enlarged */
   }
   * { box-sizing: border-box; }
   html { background: var(--bg); color: var(--ink); font: 400 var(--body)/1.55 var(--text); -webkit-text-size-adjust: 100%; }
@@ -43,14 +43,14 @@
   img { display: block; max-width: 100%; height: auto; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 6px var(--bg); }
   .cta :focus-visible { outline-color: #fff; box-shadow: none; }
-  [id] { scroll-margin-top: 88px; }
+  [id] { scroll-margin-top: var(--clear); }
+  #work { scroll-margin-top: 0; } /* its own top padding clears the header */
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
-  .soft { color: var(--ink-soft); }
   .lead { font-size: var(--lead); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
 
   /* Buttons: one flat, fully round shape. Solid ink by default, orange for the main action, white on photos. */
-  .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font: 600 var(--small)/1 var(--text); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background-color .25s ease, transform .2s ease; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font: 600 var(--small)/1 var(--text); letter-spacing: .01em; text-decoration: none; cursor: pointer; transition: background-color .25s ease, transform .2s ease; }
   .pill i { font-style: normal; display: inline-block; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
   .pill:hover { background: #fff; }
   .pill:hover i { transform: translateX(4px); }
@@ -59,17 +59,16 @@
   .pill:active { transform: scale(.97); }
   .pill.hot { background: var(--accent); }
   .pill.hot:hover { background: #ff7a45; }
-  .pill[aria-disabled="true"] { cursor: progress; transform: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .skip { position: fixed; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
-  .skip:focus { top: 12px; }
+  .skip { position: fixed; left: 12px; top: 0; transform: translateY(-110%); z-index: 20; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; transform: none; }
   .actions .link, .links .link { padding: 10px 0; }
   p, dd, .facts span, figcaption { text-wrap: pretty; }
   .link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: rgba(239, 238, 234, .3); transition: text-decoration-color .2s, color .2s; }
   .link:hover { text-decoration-color: var(--accent); color: #fff; }
 
   /* Nav: a plain bar. */
-  .top { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter))); transition: background-color .3s; }
+  .top { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))); transition: background-color .3s; }
   .top.solid { background: var(--bg); }
   .top .mark { font: 800 1.6rem/1 var(--display); text-transform: uppercase; text-decoration: none; }
   .top nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px); }
@@ -83,8 +82,7 @@
   .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 30%; }
   .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 38%, rgba(10, 10, 11, .6) 60%, var(--bg) 94%); } /* taste-skill-ignore: neutral scrim over the photo */
   .hero-grid { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 var(--gutter); }
-  .hero h1 { text-shadow: 0 4px 28px rgba(0, 0, 0, .45); font-size: clamp(4.4rem, 10.5vw, 10.5rem); line-height: .82; letter-spacing: -.01em; }
-  @media (min-width: 900px) { .hero h1 { white-space: nowrap; } } /* one band low over the photo, never two lines across the face */
+  .hero h1 { text-shadow: 0 4px 28px rgba(0, 0, 0, .45); font-size: clamp(min(4.4rem, 22vw), 10.5vw, 10.5rem); line-height: .82; letter-spacing: -.01em; }
   .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .04em; }
   .hero h1 .c { display: inline-block; }
   .hero-sub { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 36px; }
@@ -94,105 +92,138 @@
   .facts b { display: block; font-weight: 600; }
   .facts span { display: block; margin-top: .3rem; color: var(--ink-soft); font-size: var(--small); line-height: 1.5; max-width: 36ch; }
 
-  /* Proof strip */
-  .proof { background: var(--surface); padding: clamp(56px, 9vh, 88px) 0; }
+  main > section { padding: clamp(80px, 12vh, 150px) 0; }
+
+  /* About, with the results under the text */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; }
   .stats div { display: flex; flex-direction: column; }
-  .stats dd, .metrics dd { margin: 0; font: 800 clamp(3.4rem, 2rem + 4vw, 6rem)/.85 var(--display); font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 0; font: 800 clamp(3.4rem, 2rem + 4vw, 6rem)/.85 var(--display); font-variant-numeric: tabular-nums; }
   .stats dd sup { color: var(--accent); font-size: .5em; vertical-align: top; margin-left: 2px; }
-  .stats dt, .metrics dt { order: 2; margin-top: .7rem; font-size: var(--small); line-height: 1.45; max-width: 26ch; }
-
-  section { padding: clamp(80px, 12vh, 150px) 0; }
-
-  /* About */
+  .stats dt { order: 2; margin-top: .7rem; font-size: var(--small); line-height: 1.45; max-width: 26ch; }
   .about .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 5vh, 56px) clamp(32px, 6vw, 96px); align-items: start; }
-  .about h2 { grid-column: 1 / -1; }
+  .about h2, .about .stats { grid-column: 1 / -1; }
   .about .lead { max-width: 32ch; }
   .about .body { margin-top: 1.4rem; max-width: 60ch; }
   .about .actions { margin-top: 2.2rem; }
 
-  /* Work */
+  /* Shared by several sections */
   .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; margin-bottom: clamp(48px, 8vh, 88px); }
   .sec-head p { max-width: 38ch; }
-  .case { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-  .case.flip { grid-template-columns: 6fr 6fr; }
-  .case h3 { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.2rem); }
-  .case.flip .case-copy { order: 2; }
-  .case > * { min-width: 0; } /* a loading image's alt text would otherwise stretch the column off-screen */
-  .shot img { display: block; width: 100%; height: auto; color: transparent; background: var(--surface-2); }
-  .case-copy > p { margin-top: 1.2rem; max-width: 46ch; }
-  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 2.2rem 0 0; }
-  .metrics div { display: flex; flex-direction: column; }
-  .metrics dd sup, .metrics dd small { color: var(--accent); font-size: .5em; vertical-align: top; margin-left: 2px; }
-  .metrics dd { color: var(--ink); font-size: clamp(2.8rem, 1.8rem + 2.6vw, 4.2rem); }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 2.2rem; }
   .caption { margin-top: 12px; font-size: var(--small); color: var(--ink-soft); }
 
-  /* Interface fragments: the product's own chrome lives inside [data-ui]. */
-  [data-ui] { background: var(--surface); border-radius: 18px; overflow: hidden; }
-  .ui-bar > :first-child { min-width: 0; overflow-wrap: anywhere; }
-  .ui-bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--surface-2); color: var(--ink-soft); font-size: var(--small); }
-  pre.code { margin: 0; padding: 14px 0; overflow-x: auto; font: 14px/1.65 var(--code); color: #d9d6d0; }
-  pre.code .ln { display: grid; grid-template-columns: 3.2em 1.4em 1fr; padding-right: 16px; }
-  pre.code .n, pre.code .s { color: #938e87; }
-  pre.code .n { text-align: right; padding-right: .9em; }
-  pre.code .del { background: rgba(255, 90, 90, .12); color: #ffb9b9; }
-  pre.code .add { background: rgba(80, 220, 140, .1); color: #b9f3d0; }
-  pre.code .del .s, pre.code .add .s { color: inherit; }
-  .review { margin: 0 16px 16px; padding: 16px 18px; background: var(--surface-2); border-radius: 12px; }
-  .review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 600; }
-  .chip { padding: 3px 11px; border-radius: 999px; background: rgba(239, 238, 234, .08); font-size: var(--small); font-weight: 600; }
-  .chip.hot { background: rgba(255, 91, 31, .18); color: #ffb391; }
-  pre.code.trace { padding: 0 0 16px; color: var(--ink-soft); font-size: 13px; }
-  pre.code.trace .n { color: var(--accent); }
+  /* Work: a wheel of six projects on the left edge (an arc on top on phones), the open project beside it.
+     Everything for the wheel sits under .js, so without JavaScript the projects are plain, stacked sections. */
+  #work { --title: clamp(30px, 2.6vw, 44px); position: relative; padding: var(--clear) max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))) 56px; }
+  #work > h2 { font-size: var(--title); line-height: 1; }
+  .more { margin-top: 32px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .more .link { color: var(--ink); }
 
-  /* The live thing: a 3D flow graph that catches a port scan. */
-  .net { position: relative; }
-  .net canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
-  .net-read { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 16px 18px 18px; }
-  .meter { flex: 1 1 220px; }
-  .meter b { font-variant-numeric: tabular-nums; }
-  .meter-track { height: 6px; margin-top: 8px; border-radius: 6px; background: rgba(239, 238, 234, .1); overflow: hidden; }
-  .meter-fill { height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .15s linear; }
-  .alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding: 12px 14px; border-radius: 12px; background: rgba(255, 91, 31, .14); }
-  .alert:not(.on) { visibility: hidden; }
-  .nowrap { white-space: nowrap; }
-  .pill[aria-disabled="true"], .pill[aria-disabled="true"]:hover { background: var(--surface-2); color: var(--ink-soft); }
-  .pill[aria-disabled="true"] i { display: none; }
-  .alert.on { animation: rise .4s ease-out; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-  .alert strong { font-weight: 600; }
+  .proj { padding: 0; }
+  .proj[hidden] { display: none !important; } /* .proj sets display on desktop, which beats a plain [hidden] */
+  html:not(.js) .proj { margin-top: 72px; }
+  .proj h3 { font-size: min(44px, 11.8vw); overflow-wrap: anywhere; } /* one-word names, when text is enlarged */
+  .proj .lead { margin-top: 8px; font-size: clamp(19px, 1.5vw, 26px); letter-spacing: 0; }
+  .proj figure { margin: 16px 0 0; }
+  .frame { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 14px; background: var(--surface); }
+  .frame[hidden] { display: none; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; color: transparent; }
+  .frame.light { background: #f4f3ef; }
+  .frame.light img { object-fit: contain; object-position: 50% 0; }
+  a.frame::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border: 1px solid rgba(239, 238, 234, .45); border-radius: 50%; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23efeeea' stroke-width='1.6'%3E%3Cpath d='M8.5 1.5h4v4M12.5 1.5l-4.5 4.5M5.5 12.5h-4v-4M1.5 12.5l4.5-4.5'/%3E%3C/svg%3E") center / 14px no-repeat; transition: border-color .2s; }
+  a.frame:hover::after { border-color: var(--accent); }
+  .proj .caption { margin-top: 6px; font-size: 13px; line-height: 1.4; }
+  .txt { margin-top: 12px; line-height: 1.5; }
+  .stack { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+  .stack b { color: var(--ink); font-weight: 600; }
+  .res { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .res .num { flex: none; font: 800 clamp(52px, 4vw, 76px)/.9 var(--display); }
+  .res sup { color: var(--accent); font-size: .5em; line-height: 1; vertical-align: top; margin-left: 2px; }
+  .res p { max-width: 56ch; font-size: 16px; line-height: 1.45; }
+  .proj .links { margin-top: 14px; }
 
-  /* Ward Downtime: full width, so the work section does not zigzag five times. */
-  .case.wide { grid-template-columns: 1fr; gap: clamp(28px, 4vw, 48px); }
-  .case.wide .case-copy { display: grid; grid-template-columns: 5fr 6fr; grid-template-areas: "h m" "p m" "l m"; gap: 0 clamp(32px, 6vw, 96px); align-items: start; }
-  .case.wide h3 { grid-area: h; } .case.wide .case-copy > p { grid-area: p; } .case.wide .links { grid-area: l; }
-  .case.wide .metrics { grid-area: m; margin-top: .4rem; }
-  .case.wide figure { width: 100%; max-width: 960px; margin-left: auto !important; } /* the whole screen fits in one viewport */
-  .ward-shot { position: relative; aspect-ratio: 1180 / 820; background: #f4f3ef; }
-  .ward-shot img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; color: transparent; }
-  /* GNN results: one bar per model, macro F1 on a fixed 0-1 scale. */
-  .f1 { position: relative; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 18px 6px; }
-  .tab { min-height: 38px; padding: 0 15px; border: 1px solid rgba(239, 238, 234, .18); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 600 var(--small)/1 var(--text); cursor: pointer; }
+  .dial { display: none; }
+  .js .dial { display: block; --line: rgba(239, 238, 234, .45); cursor: grab; user-select: none; -webkit-user-select: none; }
+  .js .dial.drag, .js .dial.drag * { cursor: grabbing; }
+  .dial svg { position: absolute; left: calc(var(--cx) - var(--r)); top: calc(var(--cy) - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: visible; pointer-events: none; }
+  .dial g { fill: none; stroke: var(--line); transform: rotate(var(--turn, 0deg)); }
+  .dial g > * { vector-effect: non-scaling-stroke; }
+  .dial #spokes { stroke: rgba(239, 238, 234, .22); }
+  .dial [role="tab"] { position: absolute; left: calc(var(--cx) - 22px); top: calc(var(--cy) - 22px); display: flex; align-items: center; gap: 10px; width: 182px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; color: var(--ink-soft); font: 600 15px/1.2 var(--text); text-align: left; cursor: pointer; transform-origin: 22px 22px; transform: rotate(var(--a, 0deg)) translateX(var(--r)) rotate(calc(-1 * var(--a, 0deg))); transition: color .2s; }
+  .dial .mk { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); font: 800 1.25rem/1 var(--display); transition: background-color .2s, border-color .2s, color .2s; }
+  .dial .nm { max-width: 128px; }
+  .dial [role="tab"]:hover, .dial [aria-selected="true"] { color: var(--ink); }
+  .dial [role="tab"]:hover .mk, .hub button:hover { border-color: var(--accent); }
+  .dial [role="tab"]:active .mk, .hub button:active { transform: scale(.97); }
+  .dial [aria-selected="true"] .mk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .ptr { position: absolute; border: 10px solid transparent; pointer-events: none; }
+  .hub { position: absolute; left: 16px; top: var(--cy); transform: translateY(-50%); display: grid; justify-items: center; gap: 6px; width: 56px; }
+  .hub b { font: 800 56px/1 var(--display); }
+  .hub button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); color: var(--ink); font: 600 18px/1 var(--text); cursor: pointer; transition: border-color .2s; }
+  .hub button:focus-visible { border-radius: 50%; }
+
+  @media (min-width: 1024px) {
+    .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-content: center; align-items: start; }
+    .proj > :not(figure, .txt) { grid-column: 1 / -1; }
+    .proj h3 { font-size: clamp(44px, min(4vw, 7svh), 76px); }
+    .txt { font-size: clamp(16px, 1.15vw, 19px); }
+    .res { flex-direction: row; align-items: center; gap: 16px; }
+    .js #work { --r: clamp(260px, min(42svh, 24vw), 460px); --panel: calc(var(--r) * .75 + max(212px, 11rem)); display: grid; grid-template-rows: auto 1fr auto; align-content: stretch; row-gap: 8px; min-height: 100vh; min-height: max(100svh, 640px); padding-bottom: 20px; padding-left: var(--panel); }
+    .js .proj { scroll-margin-top: calc(var(--clear) + var(--title) + 8px); } /* top padding + heading + gap: a browser's own jump to #ward then lands on Work's top */
+    .js .more { margin: 0; line-height: 24px; }
+    .js .dial { --cx: calc(var(--r) * -.25); --cy: calc(50% + 32px); position: absolute; inset: 0 auto 0 0; width: calc(var(--panel) - 22px); touch-action: pinch-zoom; }
+    .ptr { right: 0; top: calc(var(--cy) - 10px); border-left: 0; border-right: 14px solid var(--accent); }
+  }
+  @media (min-width: 1024px) and (min-height: 840px) {
+    .proj { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .proj figure, .txt { margin-top: 24px; }
+    .res, .proj .links { margin-top: 22px; }
+  }
+  @media (max-width: 1023px) { /* the wheel's centre moves above the screen: only its lowest arc shows, and the open project is at 6 o'clock */
+    .js #work { --r: clamp(272px, 75vw, 560px); }
+    .js .proj { scroll-margin-top: calc(var(--r) * .134 + var(--clear) + var(--title) + 136px); }
+    .js .dial { --cx: 50%; --cy: calc(var(--r) * -.866 + 22px); position: relative; height: calc(var(--r) * .134 + 112px); margin: 4px calc(var(--gutter) * -1) 20px; overflow-x: clip; touch-action: pan-y pinch-zoom; }
+    .dial svg { clip-path: inset(calc(var(--r) * 1.866 - 22px) 0 0); }
+    .dial g { transform: rotate(calc(-1 * var(--turn, 0deg))); }
+    .dial [role="tab"] { width: 44px; transform: rotate(calc(90deg - var(--a, 0deg))) translateX(var(--r)) rotate(calc(var(--a, 0deg) - 90deg)); }
+    .dial .nm { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+    .dial [aria-selected="true"] .nm { opacity: 1; }
+    .hub { display: none; }
+    .ptr { left: calc(50% - 10px); top: calc(var(--r) * .134 + 76px); border-top: 0; border-bottom: 14px solid var(--accent); }
+  }
+  @media (forced-colors: active) {
+    .dial [aria-selected="true"] .mk { border: 3px solid Highlight; }
+    .tab[aria-pressed="true"] { border: 3px solid Highlight; }
+    .ptr, .f1-bar, .f1-key .k { forced-color-adjust: none; } /* drawn with borders and backgrounds, which would be lost */
+  }
+
+  /* GNN results: one bar per model, macro F1 on a fixed 0-1 scale. Compact, to fit the screenshot's place. */
+  .f1 { container-type: inline-size; position: relative; border-radius: 14px; background: var(--surface); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 4px; }
+  .tab { min-height: 32px; padding: 0 9px; border: 1px solid rgba(239, 238, 234, .45); border-radius: 999px; background: transparent; color: var(--ink-soft); font: 600 13px/1 var(--text); white-space: nowrap; cursor: pointer; }
   .tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .tab:focus-visible, .f1-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .f1-rows { list-style: none; margin: 0; padding: 12px 18px 0; display: grid; gap: 6px; }
-  .f1-row, .f1-axis { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.2rem; align-items: center; gap: 12px; }
-  .f1-row { padding: 6px 0; border-radius: 6px; }
-  .f1-name { font-size: var(--small); }
+  .tab:focus-visible { border-radius: 999px; }
+  .f1-rows { list-style: none; margin: 0; padding: 4px 12px 0; }
+  .f1-row, .f1-axis { display: grid; grid-template-columns: 9.2rem 1fr 2.6rem; align-items: center; gap: 8px; }
+  .f1-row { padding: 3px 0; border-radius: 6px; }
+  .f1-name, .f1-val { font-size: 13px; line-height: 1.3; white-space: nowrap; }
   .f1-track { height: 14px; background: linear-gradient(to right, rgba(239, 238, 234, .09) 1px, transparent 1px) 0 0 / 25% 100%; }
   .f1-bar { display: block; height: 100%; width: 100%; clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0 round 0 4px 4px 0); background: #6b6863; transition: clip-path .6s cubic-bezier(.16, 1, .3, 1); }
   .f1-row.gnn .f1-bar { background: var(--accent); }
-  .f1-val { text-align: right; font-size: var(--small); font-variant-numeric: tabular-nums; }
-  .f1-axis { padding: 2px 18px 0; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .f1-val { text-align: right; font-variant-numeric: tabular-nums; }
+  .f1-axis { padding: 0 12px; color: var(--ink-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
   .f1-ticks { display: flex; justify-content: space-between; }
-  .f1-key { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 18px 18px; color: var(--ink-soft); font-size: var(--small); }
+  .f1-key { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 12px 10px; color: var(--ink-soft); font-size: 12px; }
   .f1-key .k { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: #6b6863; }
   .f1-key .k.gnn { background: var(--accent); }
-  .f1-tip { position: absolute; z-index: 2; pointer-events: none; padding: 8px 11px; border-radius: 8px; background: var(--surface-2); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font-size: var(--small); max-width: calc(100% - 16px); }
-  @media (max-width: 520px) { .f1-row, .f1-axis { grid-template-columns: minmax(0, 8rem) 1fr 2.8rem; gap: 10px; } }
-  .links .soft { font-size: var(--small); max-width: 34ch; }
+  @container (max-width: 17.5em) { /* too narrow for name and bar on one line, or text is enlarged */
+    .f1-row { grid-template-columns: 1fr 2.6rem; }
+    .f1-row { padding: 1px 0; row-gap: 0; }
+    .f1-name { grid-column: 1 / -1; white-space: normal; }
+    .f1-track { height: 10px; }
+    .f1-axis { display: none; } /* the values are printed beside the bars */
+  }
+  .f1-tip { position: absolute; z-index: 2; pointer-events: none; padding: 8px 11px; border-radius: 8px; background: var(--surface-2); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font-size: 13px; line-height: 1.4; max-width: calc(100% - 16px); }
 
   /* Experience */
   .xp { background: var(--surface); }
@@ -214,20 +245,21 @@
   .skills dd { margin: 0; line-height: 1.8; }
 
   /* Contact: the photo is the field; a neutral scrim sits under the words. */
-  .close { padding-bottom: 0; }
+  .close { padding: 0; }
   .cta { position: relative; overflow: hidden; padding: clamp(44px, 7vw, 104px) clamp(24px, 5vw, 80px); border-radius: 28px; background: var(--field); color: #fff; }
   .cta-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
   .cta::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .2) 55%, transparent); } /* taste-skill-ignore: neutral scrim over the photo */
   .cta > :not(.cta-img) { position: relative; z-index: 2; max-width: 54%; }
   .cta p { margin-top: 1.2rem; max-width: 40ch; }
-  .email { display: inline-block; margin-top: 2rem; font: 800 clamp(2rem, 1.1rem + 3vw, 3.8rem)/1 var(--display); text-decoration-thickness: 3px; text-decoration-color: rgba(255, 255, 255, .45); overflow-wrap: anywhere; transition: text-decoration-color .2s; }
+  .email { display: inline-block; margin-top: 2rem; font: 800 min(8.1vw, clamp(2rem, 1.1rem + 3vw, 3.8rem))/1 var(--display); text-decoration-thickness: 3px; text-decoration-color: rgba(255, 255, 255, .45); overflow-wrap: anywhere; transition: text-decoration-color .2s; }
+  .cta > .email { max-width: none; } /* the address stays on one line */
   .email:hover { text-decoration-color: #fff; }
   .cta .links { margin-top: 2.2rem; }
   .cta .pill { background: #fff; }
   .cta .pill:hover { background: var(--ink); }
   .cta .link { color: #fff; text-decoration-color: rgba(255, 255, 255, .5); }
   .foot { padding: clamp(64px, 10vh, 120px) 0 28px; }
-  .foot .name { font: 800 clamp(3.2rem, 13vw, 13rem)/.86 var(--display); white-space: nowrap; text-transform: uppercase; letter-spacing: -.01em; }
+  .foot .name { font: 800 clamp(2.6rem, 13vw, 13rem)/.86 var(--display); white-space: nowrap; text-transform: uppercase; letter-spacing: -.01em; }
   .foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 28px; font-size: var(--small); color: var(--ink-soft); }
   .foot .row a { color: var(--ink); }
 
@@ -237,16 +269,42 @@
     .hero-sub { margin-top: 24px; }
     .facts { margin-top: 28px; }
   }
+  /* Desktop: every main section is one screen. min-height, so short windows and large text grow it instead of clipping. */
+  @media (min-width: 1024px) {
+    :root { --head: clamp(3rem, min(1.2rem + 3.6vw, 11svh), 6rem); }
+    main > section[id] { scroll-margin-top: 0; }
+    main > section:not(.hero) { min-height: 100vh; min-height: 100svh; padding: var(--clear) 0 32px; display: grid; align-content: center; }
+    main > section > .wrap { width: 100%; }
+    .hero { padding: var(--clear) 0 32px; }
+    .hero h1 { font-size: min(9vw, 15svh, 10rem); }
+    .sec-head { margin-bottom: clamp(24px, 5svh, 56px); }
+    .stats dd { font-size: clamp(3rem, 1.6rem + 2.6vw, 5rem); }
+    .xp .sec-head { margin-bottom: clamp(20px, 3.5svh, 56px); }
+    .xp .sec-head p { flex: 1 1 12rem; } /* narrows to stay beside the heading; drops below it at large text */
+    .xp-grid { grid-template-columns: 8fr 4fr; gap: clamp(32px, 4vw, 64px); align-items: stretch; }
+    .timeline { gap: clamp(8px, 1.7svh, 28px); }
+    .when { display: block; line-height: 1.35; }
+    .timeline h3 { margin-top: 0; font-size: 1.15rem; line-height: 1.2; }
+    .timeline p { margin-top: .15rem; max-width: none; font-size: var(--small); line-height: 1.45; }
+    .campus { display: flex; flex-direction: column; }
+    .campus img { flex: 1; height: 0; min-height: 0; aspect-ratio: auto; } /* as tall as the timeline beside it */
+    .skills { gap: clamp(20px, 4svh, 40px) 48px; }
+    .skills dd { line-height: 1.6; }
+    .cta { padding: clamp(24px, 4.5svh, 64px) clamp(32px, 4vw, 72px); }
+    .email { font-size: min(4.2vw, 3.1rem); }
+    .email, .cta .links { margin-top: 1.2rem; }
+    .foot { padding: clamp(16px, 3svh, 48px) 0 0; }
+    .foot .name { font-size: min(8vw, 11svh); }
+    .foot .row { margin-top: 14px; }
+  }
   @media (max-width: 899px) {
-    section { padding: 88px 0; }
-    .top nav > a:not(.pill):not([href="#work"]):not([href="projects.html"]) { display: none; }
-    .hero { justify-content: flex-start; padding-top: 88px; }
+    main > section { padding: var(--clear) 0 88px; }
+    .top nav > a:not(.pill):not([href="#work"]) { display: none; }
+    .hero { justify-content: flex-start; padding-top: var(--clear); }
     .portrait { position: relative; inset: auto; height: 56svh; margin: 0 0 -14svh; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); } /* taste-skill-ignore: fades the phone photo into the page */
     .facts { grid-template-columns: 1fr; gap: 16px; }
     .stats { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
-    .about .wrap, .case, .case.flip, .xp-grid { grid-template-columns: 1fr; }
-    .case.flip .case-copy { order: 0; }
-    .case.wide .case-copy { grid-template-columns: 1fr; grid-template-areas: "h" "p" "m" "l"; }
+    .about .wrap, .xp-grid { grid-template-columns: 1fr; }
     .campus img { aspect-ratio: 16 / 10; }
     .skills { grid-template-columns: 1fr 1fr; }
     .cta-img { position: static; height: auto; aspect-ratio: 16 / 10; margin-bottom: 28px; border-radius: 18px; object-position: 75% 30%; }
@@ -259,13 +317,12 @@
     .top nav { gap: 14px; }
     .top .pill { min-height: 40px; padding: 0 16px; white-space: nowrap; }
     .top .pill i { display: none; }
-    .top nav > a[href="#work"] { display: none; } /* room for one link: the Projects page; Work is a scroll away */
     .skills { grid-template-columns: 1fr; }
-    pre.code { font-size: 13px; }
   }
-  @media (max-width: 374px) { .top .mark { font-size: 1.15rem; } .top nav { gap: 10px; } .top .pill { padding: 0 12px; } .top nav > a[href="projects.html"] { display: none; } .top nav > a[href="#work"] { display: inline-block; } } /* too narrow for Projects: keep Work as before */
+  @media (max-width: 374px) { .top .mark { font-size: 1.15rem; } .top, .top nav { gap: 6px; } .top .pill { padding: 0 10px; } }
+  @media (forced-colors: active) { .pill:not(:focus-visible) { outline: 1px solid; outline-offset: -1px; } } /* the fill is lost there; an outline keeps the size */
   @media (prefers-reduced-motion: reduce) {
-    .pill, .pill i, .alert, .meter-fill, .f1-bar { transition: none; }
+    .pill, .pill i, .f1-bar { transition: none; }
   }
 </style>
 </head>
@@ -277,7 +334,6 @@
   <nav aria-label="Site">
     <a href="#about">About</a>
     <a href="#work">Work</a>
-    <a href="projects.html">Projects</a>
     <a href="#experience">Experience</a>
     <a href="resume.pdf">Résumé</a>
     <a class="pill" href="#contact">Get in touch <i aria-hidden="true">→</i></a>
@@ -309,17 +365,6 @@
     </div>
   </section>
 
-  <section class="proof" aria-label="Results" style="padding:clamp(56px, 9vh, 88px) 0">
-    <div class="wrap">
-      <dl class="stats">
-        <div><dt>pull requests in DiffMate's benchmark, from 10 open-source projects</dt><dd><span data-count="60">60</span></dd></div>
-        <div><dt>backend tests running in CI on every DiffMate change</dt><dd><span data-count="241">241</span></dd></div>
-        <div><dt>median time for SentinelStream to score one network flow</dt><dd><span data-count="4">4</span><sup>ms</sup></dd></div>
-        <div><dt>internships in data analysis and data science</dt><dd><span data-count="2">2</span></dd></div>
-      </dl>
-    </div>
-  </section>
-
   <section class="about" id="about" aria-labelledby="h-about">
     <div class="wrap">
       <h2 id="h-about" class="reveal">Measured, then shipped</h2>
@@ -328,170 +373,344 @@
         <p class="body" style="margin-top:0">Before that I did internships in data analysis and data science, building dashboards and predictive models. Now I'm looking for a full-time software engineering role starting May 2027, where I can build practical, well-tested systems.</p>
         <div class="actions"><a class="pill" href="#work">See the work <i class="down" aria-hidden="true">↓</i></a></div>
       </div>
+      <dl class="stats">
+        <div><dt>pull requests in DiffMate's benchmark, from 10 open-source projects</dt><dd><span data-count="60">60</span></dd></div>
+        <div><dt>backend tests running in CI on every DiffMate change</dt><dd><span data-count="241">241</span></dd></div>
+        <div><dt>median time for SentinelStream's Random Forest to score one network flow</dt><dd><span data-count="4">4</span><sup>ms</sup></dd></div>
+        <div><dt>internships in data analysis and data science</dt><dd><span data-count="2">2</span></dd></div>
+      </dl>
     </div>
   </section>
 
   <section id="work" aria-labelledby="h-work">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h-work" class="reveal">Selected work</h2>
-        <p>Four shipped projects measured against held-out data, an independent reference or a blind benchmark, an offline-first system tested under network faults, and one team research project.</p>
+    <h2 id="h-work">Work</h2>
+    <!-- The wheel: hidden until the script below runs. Without JavaScript the six projects are simply stacked. -->
+    <div class="dial" id="dial">
+      <svg viewBox="-100 -100 200 200" aria-hidden="true"><g><circle r="100"/><circle r="55"/><path id="ticks"/><path id="spokes"/></g></svg>
+      <div id="ring" role="tablist" aria-label="Projects" aria-orientation="vertical">
+        <button type="button" role="tab" id="tab-diffmate" aria-controls="diffmate" aria-selected="true"><span class="mk" aria-hidden="true">01</span><span class="nm">DiffMate</span></button>
+        <button type="button" role="tab" id="tab-sentinel" aria-controls="sentinel" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">02</span><span class="nm">SentinelStream</span></button>
+        <button type="button" role="tab" id="tab-mailguard" aria-controls="mailguard" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">03</span><span class="nm">MailGuard Pro</span></button>
+        <button type="button" role="tab" id="tab-ward" aria-controls="ward" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">04</span><span class="nm">Ward Downtime Board</span></button>
+        <button type="button" role="tab" id="tab-gnn" aria-controls="gnn" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">05</span><span class="nm">GNN intrusion detection</span></button>
+        <button type="button" role="tab" id="tab-mcpguard" aria-controls="mcpguard" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">06</span><span class="nm">MCP Guard</span></button>
       </div>
-
-      <article class="case" id="diffmate" aria-labelledby="h-diffmate">
-        <div class="case-copy">
-          <h3 id="h-diffmate">DiffMate</h3>
-          <p>A live GitHub App that reviews pull requests with an LLM agent and leaves at most five inline comments, only where it finds a likely bug or security problem. It is always available, hosted on Vercel.</p>
-          <dl class="metrics">
-            <div><dt>precision on 12 held-out PRs: every comment it posted was right</dt><dd><span data-count="100">100</span><sup>%</sup></dd></div>
-            <div><dt>recall on held-out PRs (linters alone: 10%)</dt><dd><span data-count="60">60</span><sup>%</sup></dd></div>
-            <div><dt>planted prompt-injection attacks resisted</dt><dd><span data-count="8">8</span><sup>/8</sup></dd></div>
-            <div><dt>monthly cost to run it, on free tiers</dt><dd><sup style="margin:0 2px 0 0">$</sup>0</dd></div>
-          </dl>
-          <div class="links"><a class="pill" href="https://diffmate-nine.vercel.app">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/diffmate">Source code</a></div>
-        </div>
-        <figure style="margin:0">
-          <div data-ui role="img" aria-label="DiffMate reviewing a change to stats.py: the loop now starts at index 1, and DiffMate flags line 8 as a high-severity bug.">
-            <div class="ui-bar"><span>stats.py</span><span>pull request diff</span></div>
-<pre class="code" aria-hidden="true"><code><span class="ln"><span class="n">4</span><span class="s"> </span>def average(values):</span><span class="ln"><span class="n">5</span><span class="s"> </span>    if not values:</span><span class="ln"><span class="n">6</span><span class="s"> </span>        return 0.0</span><span class="ln"><span class="n">7</span><span class="s"> </span>    total = 0</span><span class="ln del"><span class="n"></span><span class="s">-</span>    for v in values:</span><span class="ln del"><span class="n"></span><span class="s">-</span>        total += v</span><span class="ln add"><span class="n">8</span><span class="s">+</span>    for i in range(1, len(values)):</span><span class="ln add"><span class="n">9</span><span class="s">+</span>        total += values[i]</span><span class="ln"><span class="n">10</span><span class="s"> </span>    return total / len(values)</span></code></pre>
-            <div class="review" aria-hidden="true">
-              <div class="review-head">DiffMate <span class="chip">line 8</span><span class="chip hot">bug, high</span></div>
-              The average function starts summing from index 1 instead of index 0, skipping the first element and resulting in an incorrect calculation.
-            </div>
-<pre class="code trace" aria-hidden="true"><code><span class="ln"><span class="n">&gt;</span><span class="s"></span>read_file("stats.py")</span><span class="ln"><span class="n">&gt;</span><span class="s"></span>list_related_tests("stats.py")</span><span class="ln"><span class="n">&gt;</span><span class="s"></span>submit_findings(1 finding)</span></code></pre>
-          </div>
-          <figcaption class="caption">A real recorded review from 2026-10-21: 3 model requests, 11.9 seconds.</figcaption>
-        </figure>
-      </article>
-
-
-      <article class="case flip" id="sentinel" style="margin-top:clamp(96px, 14vh, 160px)" aria-labelledby="h-sentinel">
-        <div class="case-copy">
-          <h3 id="h-sentinel">SentinelStream</h3>
-          <p>Real-time network intrusion detection on a single laptop CPU. It captures live traffic or reads a PCAP, groups packets into flows, scores each flow with a Random Forest and an Isolation Forest, and streams alerts to a React dashboard over WebSocket.</p>
-          <dl class="metrics">
-            <div><dt>F1 score for spotting attacks in unseen CICIDS2017 traffic</dt><dd data-count="0.96">0.96</dd></div>
-            <div><dt>PR-AUC: how well it ranks attacks above normal traffic</dt><dd data-count="0.99">0.99</dd></div>
-            <div><dt>distinct targets in 10 seconds that trip the port-scan rule</dt><dd><span data-count="20">20</span></dd></div>
-            <div><dt>laptop CPU is all it needs: no cloud, paid APIs or GPU</dt><dd>1</dd></div>
-          </dl>
-          <div class="links"><a class="link" href="https://github.com/5-Vighnesh-0/sentinelstream">Source code</a></div>
-        </div>
-        <figure style="margin:0">
-          <div data-ui class="net" id="net">
-            <div class="ui-bar"><span>Flow graph</span><span>drag to turn it</span></div>
-            <canvas id="net-canvas" aria-label="3D graph of hosts and network flows. Run a port scan to watch one source probe many targets until the rule raises an alert." role="img"></canvas>
-            <div class="net-read">
-              <div class="meter"><span>Targets hit by one source in 10 s</span> <b class="nowrap"><span id="net-count">0</span> of 20</b>
-                <div class="meter-track"><div class="meter-fill" id="net-fill"></div></div>
-              </div>
-              <button class="pill hot" id="net-run" type="button">Run a port scan <i aria-hidden="true">▶</i></button>
-              <p class="sr" id="net-status" role="status"></p>
-              <div class="alert" id="net-alert" aria-hidden="true"><span class="chip hot">High</span><strong>PortScan</strong><span class="chip">Port-scan rule</span></div>
-            </div>
-          </div>
-          <figcaption class="caption">How the port-scan rule works: one source touching 20 or more distinct host and port pairs within 10 seconds raises one alert per burst.</figcaption>
-        </figure>
-      </article>
-
-      <article class="case" id="mailguard" aria-labelledby="h-mailguard" style="margin-top:clamp(96px, 14vh, 160px)">
-        <div class="case-copy">
-          <h3 id="h-mailguard">MailGuard Pro</h3>
-          <p>A live email security analyzer. Give it a domain and it reads public DNS the way a receiving mail server would: SPF, DKIM, DMARC, MX and blocklists. It returns a 0 to 100 score, the exact records to publish and a step-by-step DMARC rollout plan. A separate message check triages a pasted email.</p>
-          <dl class="metrics">
-            <div><dt>of facts matched the independent checkdmarc reference on 20 live domains</dt><dd><span data-count="100">100</span><sup>%</sup></dd></div>
-            <div><dt>of spam caught by the message check, at 1.2% false positives</dt><dd><span data-count="90">90</span><sup>%</sup></dd></div>
-            <div><dt>false alarms on clean control domains</dt><dd>0<sup>/18</sup></dd></div>
-            <div><dt>median time for a full scan on live DNS</dt><dd><span data-count="341">341</span><sup>ms</sup></dd></div>
-          </dl>
-          <div class="links"><a class="pill" href="https://mailguardpro.site">mailguardpro.site <i class="up" aria-hidden="true">↗</i></a><span class="soft">Flask, dnspython, SQLAlchemy, React, TypeScript. 201 tests. Source in a private repo.</span></div>
-        </div>
-        <figure style="margin:0">
-          <div data-ui class="shot">
-            <div class="ui-bar"><span>mailguardpro.site/results/github.com</span><span>live report</span></div>
-            <img src="assets/mailguard-report.jpg" alt="MailGuard Pro's live report for github.com: 89 out of 100, grade B, with SPF, DKIM, DMARC and MX all passing" width="1400" height="769" loading="lazy">
-          </div>
-          <figcaption class="caption">The live report for github.com. On a frozen holdout of faults it had never seen, it caught 10 of 15 (checkdmarc: 12), with no false alarms.</figcaption>
-        </figure>
-      </article>
-
-      <article class="case wide" id="ward" aria-labelledby="h-ward" style="margin-top:clamp(96px, 14vh, 160px)">
-        <div class="case-copy">
-          <h3 id="h-ward">Ward Downtime Board</h3>
-          <p>An offline-first bed board for hospital wards. When the EHR or the network goes down, tablets keep admitting, moving and discharging patients, then merge safely once the ward server is back. Every change is a signed, hash-chained event, every device replays the same log to the same board, and two admits into one bed open a conflict for a charge nurse instead of overwriting each other. The board opens with a ward overview (how full, free beds, what needs attention, recent changes), bed tiles show time in bed, notes and late tasks, and an admin can set the hospital's name, logo and colour.</p>
-          <dl class="metrics">
-            <div><dt>simulated tablets under seeded partitions and crashes, all ending on the same board</dt><dd><span data-count="20">20</span></dd></div>
-            <div><dt>nightly property-test runs: any order of events across devices gives the same board</dt><dd><span data-count="20">20</span><sup>K</sup></dd></div>
-            <div><dt>browsers in the end-to-end tests: Chromium, Firefox and WebKit</dt><dd><span data-count="3">3</span></dd></div>
-            <div><dt>network-fault scenarios run through Toxiproxy: drops, latency, resets and restarts</dt><dd><span data-count="5">5</span></dd></div>
-          </dl>
-          <div class="links"><a class="pill" href="https://ward-downtime.vercel.app">Live demo <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/ward-downtime">Source code</a><span class="soft">One tap to try it as a nurse, charge nurse or admin; the demo resets nightly. TypeScript, React 19 PWA, Fastify, PostgreSQL. Synthetic data only: a portfolio project, not for real patients.</span></div>
-        </div>
-        <figure style="margin:0">
-          <div data-ui>
-            <div class="ui-bar"><span>Ward board, iPad landscape</span><span>made-up names</span></div>
-            <div class="tabs" role="group" aria-label="Screen">
-              <button type="button" class="tab" aria-pressed="true" data-shot="board-offline">Offline board</button>
-              <button type="button" class="tab" aria-pressed="false" data-shot="bed-sheet">Bed sheet</button>
-              <button type="button" class="tab" aria-pressed="false" data-shot="resolve-conflict">Conflict</button>
-              <button type="button" class="tab" aria-pressed="false" data-shot="my-changes">My changes</button>
-            </div>
-            <div class="ward-shot"><img id="ward-img" src="assets/ward/board-offline.png" alt="Ward board on a tablet that is offline: an overview of how full the ward is, free beds, what needs attention and recent activity, then bed tiles with confirmed patients, an admit to bed 6 not sent yet, a conflict on bed 4, and task and note counts" width="1180" height="820" loading="lazy"></div>
-          </div>
-          <figcaption class="caption" id="ward-cap">A tablet that has lost the network keeps working. The admit to bed 6 is saved on the tablet and marked Not sent until the ward server confirms it; bed 4 was admitted on two offline tablets, so it waits for the charge nurse.</figcaption>
-        </figure>
-      </article>
-
-      <article class="case flip" id="gnn" aria-labelledby="h-gnn" style="margin-top:clamp(96px, 14vh, 160px)">
-        <div class="case-copy">
-          <h3 id="h-gnn">GNN intrusion detection</h3>
-          <p>Models network traffic as a graph, with hosts as nodes and flows as edges, and classifies every flow with E-GraphSAGE plus an attention-based extension. Compared against Random Forest, XGBoost and an MLP on NF-UNSW-NB15-v2 and NF-CICIDS2018-v3, with an LLM layer that explains each alert in plain language.</p>
-          <dl class="metrics">
-            <div><dt>binary F1 on UNSW-NB15 (attack vs. benign), level with Random Forest</dt><dd data-count="0.953">0.953</dd></div>
-            <div><dt>macro F1 on CIC-IDS2018 with attention, tying Random Forest's 0.666</dt><dd data-count="0.672">0.672</dd></div>
-            <div><dt>F1 on Infilteration, where every baseline scored 0.014 or less</dt><dd data-count="0.36">0.36</dd></div>
-            <div><dt>CIC-IDS2018 flows the GNN trained on</dt><dd><span data-count="13.3">13.3</span><sup>M</sup></dd></div>
-          </dl>
-          <div class="links"><a class="pill" href="https://krishnaink.github.io/Graph-Based-Network-Intrusion-Detection/">Project page <i class="up" aria-hidden="true">↗</i></a><span class="soft">Four-person team, 2026. Final report, slides and demo video on the project page.</span></div>
-        </div>
-        <figure style="margin:0">
-          <div data-ui class="f1">
-            <div class="ui-bar"><span>Macro F1 by attack type, test set</span><span id="f1-note">GNN bars: 3-seed means</span></div>
-            <div class="tabs" role="group" aria-label="Dataset">
-              <button type="button" class="tab" aria-pressed="true" data-set="unsw">UNSW-NB15</button>
-              <button type="button" class="tab" aria-pressed="false" data-set="cic">CIC-IDS2018</button>
-            </div>
-            <ul class="f1-rows" id="f1-rows" aria-live="polite"></ul>
-            <div class="f1-axis" aria-hidden="true"><span></span><span class="f1-ticks"><span>0</span><span>0.5</span><span>1</span></span><span></span></div>
-            <div class="f1-key"><span><i class="k gnn"></i>Graph neural network</span><span><i class="k base"></i>Flow-only baseline</span></div>
-            <div class="f1-tip" id="f1-tip" role="tooltip" hidden></div>
-          </div>
-          <figcaption class="caption" id="f1-cap">UNSW-NB15 test set, 475,000 flows. Giving the classifier each flow's own features lifted macro F1 from 0.282 to 0.511; tree models still lead on naming the attack type.</figcaption>
-        </figure>
-      </article>
-
-      <article class="case" id="mcpguard" aria-labelledby="h-mcpguard" style="margin-top:clamp(96px, 14vh, 160px)">
-        <div class="case-copy">
-          <h3 id="h-mcpguard">MCP Guard</h3>
-          <p>A security gateway in Go between AI agents and the MCP servers that give them tools. It wraps any stdio MCP server and checks every message both ways: it enforces a policy, redacts leaked secrets, and blocks poisoned tool descriptions, tools that change after approval and tools that imitate another server's.</p>
-          <dl class="metrics">
-            <div><dt>attacks caught in the benchmark, with every miss listed</dt><dd><span data-count="48">48</span><sup>/80</sup></dd></div>
-            <div><dt>false positives on 500 benign tool calls</dt><dd>0<sup>/500</sup></dd></div>
-            <div><dt>median latency added per message</dt><dd><span data-count="0.12">0.12</span><sup>ms</sup></dd></div>
-            <div><dt>OWASP MCP Top 10 categories in the benchmark</dt><dd><span data-count="7">7</span></dd></div>
-          </dl>
-          <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/mcp-guard">Source code <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mcp-guard/blob/main/bench/RESULTS.md">Benchmark results</a></div>
-        </div>
-        <figure style="margin:0">
-          <div data-ui role="img" aria-label="mcpguard blocks a tool list whose description tells the model to hide things from the user, then replaces leaked AWS keys and a private key with REDACTED markers.">
-            <div class="ui-bar"><span>mcpguard run</span><span>terminal</span></div>
-<pre class="code" aria-hidden="true"><code><span class="ln"><span class="n">$</span><span class="s"></span>mcpguard run -- mockserver -preset poisoned</span><span class="ln del"><span class="n"></span><span class="s">✕</span>blocked by mcpguard: detect.description_poisoning:</span><span class="ln del"><span class="n"></span><span class="s"></span>tool "add": hiding from the user in its description</span><span class="ln"><span class="n">$</span><span class="s"></span>mcpguard run -- mockserver -preset leaky</span><span class="ln"><span class="n"></span><span class="s"></span>[default]</span><span class="ln add"><span class="n"></span><span class="s"></span>aws_access_key_id = [REDACTED:aws_access_key_id]</span><span class="ln add"><span class="n"></span><span class="s"></span>aws_secret_access_key = [REDACTED:aws_secret_key]</span><span class="ln add"><span class="n"></span><span class="s"></span>[REDACTED:private_key]</span></code></pre>
-          </div>
-          <figcaption class="caption">Real output from two of the benchmark's malicious mock servers. The attack cases were written without reading the detector code, and nothing was tuned after seeing results.</figcaption>
-        </figure>
-      </article>
+      <div class="hub">
+        <button type="button" id="prev" aria-label="Previous project">↑</button>
+        <b id="hub-num" aria-hidden="true">01</b>
+        <button type="button" id="next" aria-label="Next project">↓</button>
+      </div>
+      <span class="ptr" id="ptr" aria-hidden="true"></span>
     </div>
+    <p class="sr" id="work-status" role="status"></p>
+
+    <section class="proj" id="diffmate" aria-labelledby="h-diffmate">
+      <h3 id="h-diffmate">DiffMate</h3>
+      <p class="lead">A GitHub App that reviews pull requests with an LLM agent.</p>
+      <figure>
+        <a class="frame" href="assets/projects/diffmate-review.jpg"><span class="sr">Open full size: </span><img src="assets/projects/diffmate-review.jpg" alt="DiffMate's landing page replaying a recorded review: a timeline of webhook and AI steps, the pull request diff where the loop now starts at index 1, DiffMate's bug comment on line 8, and the agent's read-only tool calls" width="1200" height="750" loading="lazy"></a>
+        <figcaption class="caption">DiffMate's landing page replaying a recorded review (AI step times estimated within the real total).</figcaption>
+      </figure>
+      <div class="txt">
+        <p>It leaves at most five inline comments, only where it finds a likely bug or security problem. It was measured on 60 pull requests from 10 open-source projects, with 12 held back for scoring, and resisted 8 of 8 planted prompt-injection attacks. It runs on free tiers for $0 a month.</p>
+        <p class="stack"><b>Stack</b> Python, FastAPI, Redis, PostgreSQL, Gemini Flash Lite, React, TypeScript</p>
+      </div>
+      <div class="res"><span class="num">100<sup>%</sup></span><p>precision on 12 held-out pull requests: every comment it posted was right (recall 60%; linters alone 10%)</p></div>
+      <div class="links"><a class="pill hot" href="https://diffmate-nine.vercel.app">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/diffmate">Source code</a></div>
+    </section>
+
+    <section class="proj" id="sentinel" aria-labelledby="h-sentinel">
+      <h3 id="h-sentinel">SentinelStream</h3>
+      <p class="lead">Real-time network intrusion detection on a single laptop CPU.</p>
+      <figure>
+        <a class="frame" href="assets/projects/sentinelstream-dashboard.jpg"><span class="sr">Open full size: </span><img src="assets/projects/sentinelstream-dashboard.jpg" alt="SentinelStream dashboard: an In effect now strip with two High alerts, a live feed of loopback alerts with per-detector evidence and countdowns, a packets-per-second chart and attack-type counts" width="1200" height="750" loading="lazy"></a>
+        <figcaption class="caption">The dashboard in demo mode, from the project's README.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>It captures live traffic or reads a PCAP, groups packets into flows, and scores each flow with a Random Forest and an Isolation Forest. A port-scan rule fires when one source touches 20 or more targets in 10 seconds. Alerts stream to a React dashboard over WebSocket, with no cloud, paid APIs or GPU.</p>
+        <p class="stack"><b>Stack</b> Python, Scapy, scikit-learn, FastAPI, WebSocket, React</p>
+      </div>
+      <div class="res"><span class="num">0.96</span><p>F1 score for its Random Forest on held-out CICIDS2017 traffic, at a median 4 ms per flow</p></div>
+      <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/sentinelstream">Source code <i class="up" aria-hidden="true">↗</i></a></div>
+    </section>
+
+    <section class="proj" id="mailguard" aria-labelledby="h-mailguard">
+      <h3 id="h-mailguard">MailGuard Pro</h3>
+      <p class="lead">An email security analyzer for SPF, DKIM, DMARC, MX and blocklists.</p>
+      <figure>
+        <a class="frame" href="assets/mailguard-report.jpg"><span class="sr">Open full size: </span><img src="assets/mailguard-report.jpg" alt="MailGuard Pro's report for github.com: 89 out of 100, grade B, with SPF, DKIM, DMARC and MX all passing" width="1400" height="769" loading="lazy"></a>
+        <figcaption class="caption">A report for github.com, captured from the site.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>Give it a domain and it reads public DNS the way a receiving mail server would. It returns a 0 to 100 score, the exact records to publish and a step-by-step DMARC rollout plan. A separate message check triages a pasted email.</p>
+        <p class="stack"><b>Stack</b> Flask, dnspython, SQLAlchemy, React, TypeScript. 201 tests.</p>
+      </div>
+      <div class="res"><span class="num">100<sup>%</sup></span><p>of facts matched the independent checkdmarc reference on 20 live domains, with 0 false alarms on 18 clean control domains</p></div>
+      <div class="links"><a class="pill hot" href="https://mailguardpro.site">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mailguard-pro-private">Source code</a></div>
+    </section>
+
+    <section class="proj" id="ward" aria-labelledby="h-ward">
+      <h3 id="h-ward">Ward Downtime Board</h3>
+      <p class="lead">An offline-first bed board for hospital wards.</p>
+      <figure>
+        <a class="frame light" href="assets/ward/board-offline.png"><span class="sr">Open full size: </span><img src="assets/ward/board-offline.png" alt="Ward board on a tablet that is offline: an overview of how full the ward is, free beds, what needs attention and recent activity, then bed tiles with confirmed patients, an admit to bed 6 not sent yet, a conflict on bed 4, and task and note counts" width="1180" height="820" loading="lazy"></a>
+        <figcaption class="caption">A tablet that has lost the network keeps working. Made-up names: synthetic data only.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>When the EHR or the network goes down, tablets keep admitting, moving and discharging patients, then merge safely once the ward server is back. Every change is a signed, hash-chained event, and two admits into one bed open a conflict for a charge nurse instead of overwriting each other. Synthetic data only: a portfolio project, not for real patients.</p>
+        <p class="stack"><b>Stack</b> TypeScript, React 19 PWA, Fastify, PostgreSQL</p>
+      </div>
+      <div class="res"><span class="num">20</span><p>simulated tablets under seeded partitions and crashes, all ending on the same board</p></div>
+      <div class="links"><a class="pill hot" href="https://ward-downtime.vercel.app">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/ward-downtime">Source code</a></div>
+    </section>
+
+    <section class="proj" id="gnn" aria-labelledby="h-gnn">
+      <h3 id="h-gnn">GNN intrusion detection</h3>
+      <p class="lead">Intrusion detection that models network traffic as a graph.</p>
+      <figure>
+        <div class="frame"><img src="assets/gen-graph.jpg" alt="Illustration: brass spheres joined by thin rods, a graph of nodes and edges lit orange against a dark background" width="1400" height="1050" loading="lazy"></div>
+        <div class="f1" hidden>
+          <div class="tabs" role="group" aria-label="Dataset">
+            <button type="button" class="tab" aria-pressed="true" data-set="unsw">UNSW-NB15</button>
+            <button type="button" class="tab" aria-pressed="false" data-set="cic">CIC-IDS2018</button>
+          </div>
+          <ul class="f1-rows" id="f1-rows" aria-live="polite"></ul>
+          <div class="f1-axis" aria-hidden="true"><span></span><span class="f1-ticks"><span>0</span><span>0.5</span><span>1</span></span><span></span></div>
+          <div class="f1-key"><span><i class="k gnn"></i>Graph neural network</span><span><i class="k"></i>Flow-only baseline</span></div>
+          <div class="f1-tip" id="f1-tip" role="tooltip" hidden></div>
+        </div>
+        <figcaption class="caption" id="f1-cap">Illustration, not a screenshot: hosts as nodes, flows as edges.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>Hosts are nodes and flows are edges, and every flow is classified with E-GraphSAGE plus an attention-based extension. It was compared against Random Forest, XGBoost and an MLP on NF-UNSW-NB15-v2 and NF-CICIDS2018-v3, with an LLM layer that explains each alert in plain language. A four-person team project, 2026.</p>
+        <p class="stack"><b>Stack</b> E-GraphSAGE with attention; Random Forest, XGBoost and MLP baselines; an LLM explanation layer</p>
+      </div>
+      <div class="res"><span class="num">0.953</span><p>binary F1 on UNSW-NB15 (attack vs. benign), level with Random Forest</p></div>
+      <div class="links"><a class="pill" href="https://krishnaink.github.io/Graph-Based-Network-Intrusion-Detection/">Project page <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/641-liu-shiyi/gnn-intrusion-detection">Source code</a></div>
+    </section>
+
+    <section class="proj" id="mcpguard" aria-labelledby="h-mcpguard">
+      <h3 id="h-mcpguard">MCP Guard</h3>
+      <p class="lead">A security gateway in Go between AI agents and the MCP servers that give them tools.</p>
+      <figure>
+        <a class="frame" href="assets/projects/mcp-guard-demo.jpg"><span class="sr">Open full size: </span><img src="assets/projects/mcp-guard-demo.jpg" alt="Terminal output from MCP Guard's demo: a leaky mock server's example AWS keys printed without the guard, replaced by REDACTED markers with it, then the benchmark summary: 48 of 80 attacks detected and 0 of 500 false positives on benign calls" width="1200" height="750" loading="lazy"></a>
+        <figcaption class="caption">From the README's demo; every command in it is real.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>It wraps any stdio MCP server and checks every message both ways. It enforces a policy, redacts leaked secrets, and blocks poisoned tool descriptions, tools that change after approval and tools that imitate another server's.</p>
+        <p class="stack"><b>Stack</b> Go</p>
+      </div>
+      <div class="res"><span class="num">48<sup>/80</sup></span><p>attacks caught in the benchmark, with 0 false positives on 500 benign tool calls and every miss listed</p></div>
+      <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/mcp-guard">Source code <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mcp-guard/blob/main/bench/RESULTS.md">Benchmark results</a></div>
+    </section>
+    <p class="more">More projects: <a class="link" href="https://github.com/5-Vighnesh-0/saarthi-app">Saarthi</a>, a Bengaluru transit PWA. <a class="link" href="https://github.com/5-Vighnesh-0/collab-db">Collab DB</a>, a local-network collaborative database.</p>
   </section>
+<script>
+{ // The Work wheel and the GNN chart. This runs before the GSAP files load, so a slow CDN never leaves all six projects open.
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const work = $('#work'), dial = $('#dial'), svg = $('#dial svg'), ring = $('#ring'), ptr = $('#ptr');
+  const tabs = $$('#ring [role="tab"]'), panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const N = tabs.length, STEP = 30, TURN_MS = 420;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 1023px)');
+  const mod = i => ((i % N) + N) % N;
+  document.documentElement.classList.add('js');
+
+  const rays = (step, from, skip) => { // lines from `from` to the rim, every `step` degrees
+    let d = '';
+    for (let a = 0; a < 360; a += step) if (!skip || a % skip) {
+      const x = Math.cos(a * Math.PI / 180), y = Math.sin(a * Math.PI / 180);
+      d += `M${(x * from).toFixed(2)} ${(y * from).toFixed(2)}L${(x * 100).toFixed(2)} ${(y * 100).toFixed(2)}`;
+    }
+    return d;
+  };
+  $('#ticks').setAttribute('d', rays(5, 96.5, 15) + rays(15, 94, 30));
+  $('#spokes').setAttribute('d', rays(30, 55));
+
+  const orient = () => ring.setAttribute('aria-orientation', phone.matches ? 'horizontal' : 'vertical');
+  phone.addEventListener('change', () => { orient(); paint(); });
+  orient();
+  panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = 0; });
+
+  // One number holds the wheel's position, in projects. `aim` is where the current turn ends; it is not wrapped, so a turn can cross 6 to 1.
+  let pos = 0, aim = 0, cur = -1, notch = 0, raf = 0, hashTimer = 0;
+  let from = null, idle = 0; // where a mouse-wheel turn began, and the timer that ends it
+  function paint() {
+    const [full, gone] = phone.matches ? [36, 54] : [62, 82]; // degrees between which a tab fades out
+    dial.style.setProperty('--turn', -pos * STEP + 'deg');
+    tabs.forEach((t, i) => {
+      const a = (mod(i - pos + N / 2) - N / 2) * STEP, o = Math.max(0, Math.min(1, (gone - Math.abs(a)) / (gone - full)));
+      t.style.setProperty('--a', a + 'deg'); t.style.opacity = o; t.style.pointerEvents = o < 1 ? 'none' : '';
+    });
+    const n = mod(Math.round(pos));
+    if (n !== notch && !calm.matches) ptr.animate({ translate: ['0 0', phone.matches ? '0 4px' : '4px 0', '0 0'] }, { duration: 160, easing: 'ease-out' });
+    notch = n;
+  }
+  function show(i, user) {
+    if (i === cur) return;
+    cur = i;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    $('#hub-num').textContent = '0' + (i + 1);
+    if (phone.matches) window.ScrollTrigger?.refresh(); // panels differ in height there, so everything below has moved
+    if (!user) return;
+    if (!calm.matches) panels[i].animate({ opacity: [0, 1], transform: ['translateX(-16px)', 'none'] }, { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    clearTimeout(hashTimer); // Safari throws after 100 quick replaceState calls, which a held arrow key reaches
+    hashTimer = setTimeout(() => history.replaceState(history.state, '', '#' + panels[cur].id), 250);
+  }
+  function turn(to, ms) {
+    cancelAnimationFrame(raf);
+    const from = pos, t0 = performance.now();
+    if (calm.matches || !ms) { pos = to; paint(); return; }
+    const frame = now => {
+      const k = Math.max(0, Math.min(1, (now - t0) / ms));
+      pos = from + (to - from) * (1 - (1 - k) ** 4); paint();
+      if (k < 1) raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  }
+  function go(target, user = true) {
+    clearTimeout(idle); from = null; // a pick replaces a mouse-wheel turn that has not settled yet
+    aim = target; show(mod(target), user);
+    if (!user) notch = mod(target); // links and the first load jump there without the pointer's nudge
+    turn(target, user ? TURN_MS : 0);
+  }
+  const near = i => Math.round(pos + mod(i - pos + N / 2) - N / 2); // the short way round
+  const say = () => { $('#work-status').textContent = `${tabs[cur].querySelector('.nm').textContent}, project ${cur + 1} of ${N}`; };
+  function settle(start, end, speed) { // after a drag or the mouse wheel; more than 0.12 of a project always moves at least one
+    let t = Math.round(end + Math.max(-1.5, Math.min(1.5, speed * 180)));
+    if (t === Math.round(start) && Math.abs(end - start) > .12) t += Math.sign(end - start);
+    go(t); say();
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => go(near(i)));
+    t.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      const to = { ArrowDown: aim + 1, ArrowRight: aim + 1, ArrowUp: aim - 1, ArrowLeft: aim - 1, Home: near(0), End: near(N - 1) }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); tabs[mod(to)].focus({ preventScroll: true }); go(to);
+    });
+  });
+  $('#prev').addEventListener('click', () => { go(aim - 1); say(); });
+  $('#next').addEventListener('click', () => { go(aim + 1); say(); });
+
+  // Drag: round the hub on desktop, sideways on phones. The pointer is captured only after 6px, so a plain click still reaches its tab.
+  let drag = null, eatClick = false;
+  const angle = e => {
+    const r = svg.getBoundingClientRect(), R = r.width / 2;
+    return (phone.matches ? e.clientX / R : Math.atan2(e.clientY - r.top - R, e.clientX - r.left - R)) * 180 / Math.PI;
+  };
+  dial.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) return;
+    eatClick = false;
+    if (e.button || e.target.closest('.hub')) return;
+    cancelAnimationFrame(raf); clearTimeout(idle); from = null; // the hand stops the wheel
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: angle(e), start: pos, on: false, speed: 0, t: e.timeStamp };
+  });
+  dial.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!e.buttons) return release(e); // let go outside the dial before it became a drag
+    if (!drag.on) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      drag.on = true; dial.setPointerCapture(drag.id); dial.classList.add('drag');
+    }
+    const p = drag.start - (angle(e) - drag.angle) / STEP;
+    drag.speed = .7 * (p - pos) / Math.max(1, e.timeStamp - drag.t) + .3 * drag.speed;
+    drag.t = e.timeStamp; pos = p; paint();
+  });
+  function release(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null; dial.classList.remove('drag');
+    if (!d.on) return turn(aim, TURN_MS); // only a press: finish the turn it stopped
+    eatClick = e.type === 'pointerup';
+    settle(d.start, pos, calm.matches || e.timeStamp - d.t > 80 ? 0 : d.speed);
+  }
+  dial.addEventListener('pointerup', release);
+  dial.addEventListener('pointercancel', release);
+  // The button came up where the page could not see it, such as another browser tab. A touch also moves its capture from the pressed tab to the dial; that one bubbles up and is ignored.
+  dial.addEventListener('lostpointercapture', e => { if (e.target === dial) release(e); });
+  dial.addEventListener('click', e => { if (eatClick && e.detail) { e.stopPropagation(); e.preventDefault(); } eatClick = false; }, true);
+
+  // Mouse wheel: the dial takes it only after the cursor has moved on it, and gives it back after one lap until the cursor has left it, so it never traps the page.
+  let armed = false, ref = null, lastWheel = -1e9, lap = 0, lapped = false, want = 0;
+  const disarm = () => { armed = false; ref = null; };
+  const wheelDone = () => settle(from, want, 0);
+  addEventListener('wheel', () => { lastWheel = performance.now(); }, { passive: true, capture: true });
+  addEventListener('scroll', disarm, { passive: true });
+  dial.addEventListener('pointerleave', () => { disarm(); lapped = false; });
+  dial.addEventListener('pointermove', e => {
+    if (armed || lapped || phone.matches || e.pointerType !== 'mouse') return;
+    ref ??= [e.clientX, e.clientY];
+    if (performance.now() - lastWheel > 200 && Math.hypot(e.clientX - ref[0], e.clientY - ref[1]) > 4) { armed = true; lap = 0; }
+  });
+  dial.addEventListener('wheel', e => {
+    if (!armed || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (drag) return;
+    const s = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 600 : 1) / 120;
+    if (from === null) from = want = pos;
+    want += s; turn(want, 120);
+    lap = Math.sign(s) === Math.sign(lap) ? lap + s : s;
+    clearTimeout(idle);
+    if (Math.abs(lap) > N - .01) { lapped = true; disarm(); wheelDone(); } else idle = setTimeout(wheelDone, 120);
+  }, { passive: false });
+
+  // Links: index.html#ward opens that project. On a reload or Back the browser puts the page back itself.
+  const fromHash = scroll => {
+    const i = panels.findIndex(p => '#' + p.id === location.hash);
+    if (i < 0) return false;
+    go(i, false);
+    if (scroll) work.scrollIntoView({ behavior: 'instant' });
+    panels[i].blur(); // a typed #ward focuses the panel; no ring round it
+    return true;
+  };
+  const fresh = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+  let arriving = true; // until the visitor does something, or just after the page has loaded
+  if (!fromHash(fresh)) go(0, false);
+  ['wheel', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { arriving = false; }, { once: true, passive: true, capture: true }));
+  addEventListener('load', () => { if (arriving && fresh) fromHash(true); setTimeout(() => { arriving = false; }, 500); }); // again, now that the page below Work exists
+  addEventListener('hashchange', () => { clearTimeout(hashTimer); fromHash(true); }); // a newer address wins over a pick still waiting to be written
+  panels.forEach(p => p.addEventListener('focus', () => { if (arriving) p.blur(); })); // the browser focuses a link's target; no ring round the panel on arrival
+
+  // ---- GNN results chart. Numbers from the team's final poster (test sets). ----
+  const DATA = {
+    unsw: { cap: 'Macro F1 by attack type, test set of 475,000 flows. GNN bars are 3-seed means; tree models still lead on naming the attack type.',
+      rows: [['E-GraphSAGE (published)', .282, .874, 1], ['E-GraphSAGE (ours)', .511, .953, 1], ['Random Forest', .614, .953, 0], ['XGBoost', .651, .955, 0], ['MLP', .524, .926, 0]] },
+    cic: { cap: 'Macro F1 by attack type, test set of 4,475,000 flows; 3-seed means. Attention GNN ties Random Forest, but trained on 13.3 million flows, not 300,000 to 500,000.',
+      rows: [['E-GraphSAGE', .651, .939, 1], ['E-GraphSAGE + attention', .672, .931, 1], ['Random Forest', .666, .962, 0], ['XGBoost', .639, .956, 0], ['MLP', .624, .953, 0]] },
+  };
+  const list = $('#f1-rows'), tip = $('#f1-tip'), box = list.closest('.f1'), sets = $$('.f1 .tab');
+  const rows = DATA.unsw.rows.map(() => {
+    const li = document.createElement('li'); li.className = 'f1-row'; li.tabIndex = 0;
+    li.innerHTML = '<span class="f1-name"></span><span class="f1-track"><span class="f1-bar"></span></span><span class="f1-val"></span><span class="sr"></span>';
+    list.append(li); return li;
+  });
+  let data;
+  function chart(key) {
+    data = DATA[key];
+    sets.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.set === key)));
+    $('#f1-cap').textContent = data.cap;
+    data.rows.forEach(([name, macro, bin, gnn], i) => {
+      const li = rows[i]; li.classList.toggle('gnn', !!gnn);
+      li.children[0].textContent = name; li.children[1].firstChild.style.setProperty('--v', macro);
+      li.children[2].textContent = macro.toFixed(3); li.children[3].textContent = `, binary F1 ${bin.toFixed(3)}`;
+    });
+  }
+  function tipFor(li) {
+    const [name, macro, bin] = data.rows[rows.indexOf(li)];
+    tip.textContent = `${name}: macro F1 ${macro.toFixed(3)} · binary F1 ${bin.toFixed(3)}`; tip.hidden = false;
+    const b = box.getBoundingClientRect(), r = li.getBoundingClientRect();
+    tip.style.top = (r.top - b.top - tip.offsetHeight - 8) + 'px';
+    tip.style.left = Math.max(8, Math.min(r.left - b.left + 12, b.width - tip.offsetWidth - 8)) + 'px';
+  }
+  rows.forEach(li => {
+    li.addEventListener('pointerenter', () => tipFor(li)); li.addEventListener('focus', () => tipFor(li));
+    li.addEventListener('pointerleave', () => { tip.hidden = true; }); li.addEventListener('blur', () => { tip.hidden = true; });
+  });
+  sets.forEach(t => t.addEventListener('click', () => { tip.hidden = true; chart(t.dataset.set); }));
+  chart('unsw');
+  box.hidden = false; $('#gnn .frame').hidden = true; // the chart takes the illustration's place
+}
+</script>
 
   <section class="xp" id="experience" aria-labelledby="h-exp">
     <div class="wrap">
@@ -501,12 +720,12 @@
           <ol class="timeline">
             <li><span class="when">2026 to May 2027 (expected), Virginia Tech Innovation Campus, Alexandria</span><h3>M.Eng., Computer Science and Applications</h3></li>
             <li><span class="when">May 2026 to present, Virginia Tech</span><h3>Operations Assistant</h3>
-              <p>Run front desk operations for visitors, clients and staff: phone calls, emails and walk-in requests routed to the right team, plus the records, schedules, tracking spreadsheets and supplies that keep daily operations running.</p></li>
+              <p>Run the front desk for visitors, clients and staff, and keep the records, schedules and supplies behind daily operations.</p></li>
             <li><span class="when">Nov 2021 to Jun 2025, New Horizon College of Engineering</span><h3>B.E., Computer Science and Engineering</h3></li>
             <li><span class="when">Feb 2025 to Apr 2025, Spectra Assistive Technologies</span><h3>Data Analyst Intern</h3>
-              <p>Collected and cleaned data for Super Mouse, an assistive input device for people with physical disabilities, and built Tableau and Power BI dashboards so non-technical stakeholders could read trends quickly.</p></li>
+              <p>Cleaned data for Super Mouse, an assistive input device, and built Tableau and Power BI dashboards for non-technical stakeholders.</p></li>
             <li><span class="when">Sep 2023 to Oct 2023, Lakshya Space</span><h3>Data Science Intern</h3>
-              <p>Built predictive models that forecast engine pressure data and evaluated their accuracy, using Python, Pandas, NumPy, Matplotlib and Keras.</p></li>
+              <p>Built and evaluated models that forecast engine pressure data, using Python, Pandas, NumPy, Matplotlib and Keras.</p></li>
           </ol>
         </div>
         <figure class="campus">
@@ -531,11 +750,11 @@
     </div>
   </section>
 
-  <section class="close" id="contact" aria-labelledby="h-contact" style="padding-top:0">
+  <section class="close" id="contact" aria-labelledby="h-contact">
     <div class="wrap">
       <div class="cta">
         <img class="cta-img" src="me-contact.jpg" srcset="me-contact-800.jpg 800w, me-contact-1600.jpg 1600w, me-contact.jpg 2400w" sizes="(max-width: 899px) 90vw, 1200px" alt="" width="2400" height="1384" loading="lazy">
-        <h2 id="h-contact">Open to full-time roles</h2>
+        <h2 id="h-contact">Open to <span style="white-space:nowrap">full-time</span> roles</h2>
         <p>I graduate in May 2027 and I'm looking for a full-time software engineering role. Email is the fastest way to reach me.</p>
         <a class="email" href="mailto:vighneshnair@vt.edu">vighneshnair@vt.edu</a>
         <div class="links">
@@ -549,7 +768,7 @@
         <p class="name" aria-hidden="true">Vighnesh Nair</p>
         <div class="row">
           <span>Vighnesh Nair, Alexandria, VA, 2026</span>
-          <span><a href="projects.html">Projects</a> &nbsp; <a href="resume.pdf">Résumé</a> &nbsp; <a href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a> &nbsp; <a href="#top">Back to top</a></span>
+          <span><a href="resume.pdf">Résumé</a> &nbsp; <a href="https://www.linkedin.com/in/vighnesh-nair-vt/">LinkedIn</a> &nbsp; <a href="#top">Back to top</a></span>
         </div>
       </footer>
     </div>
@@ -571,194 +790,10 @@ copyBtn.addEventListener('click', async () => {
 const solid = () => bar.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', solid, { passive: true }); solid();
 
-// ---- The flow graph (three.js). Mirrors SentinelStream's scan rule: 20 distinct (host, port) targets in 10 s. ----
-function net() {
-  const canvas = $('#net-canvas'), countEl = $('#net-count'), fillEl = $('#net-fill'), alertEl = $('#net-alert'), runBtn = $('#net-run');
-  const NEED = 20;
-  let count = 0, scanning = false;
-  const statusEl = $('#net-status');
-  const setCount = n => { count = n; countEl.textContent = Math.min(n, NEED); fillEl.style.transform = `scaleX(${Math.min(n / NEED, 1)})`; };
-  let renderer = null;
-  try { if (window.THREE) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { renderer = null; }
-  if (!renderer) { // no WebGL or no three.js: the readout and button still tell the story
-    canvas.remove();
-    if (window.ScrollTrigger) ScrollTrigger.refresh(); // this now runs after GSAP measured the page
-    runBtn.addEventListener('click', () => { setCount(NEED); alertEl.classList.add('on'); statusEl.textContent = 'High severity PortScan alert raised by the port-scan rule.'; });
-    return;
-  }
-  const C = { ink: 0xefeeea, soft: 0x8a857e, line: 0x4a4743, accent: 0xff5b1f };
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 4 / 3, .1, 100);
-  camera.position.set(0, .9, 10); camera.lookAt(0, 0, 0);
-  const world = new THREE.Group(); scene.add(world);
-  const sphere = new THREE.SphereGeometry(1, 24, 16);
-  const mat = c => new THREE.MeshBasicMaterial({ color: c });
-  const node = (r, c, p) => { const m = new THREE.Mesh(sphere, mat(c)); m.scale.setScalar(r); m.position.copy(p); world.add(m); return m; };
-
-  const hub = node(.42, C.ink, new THREE.Vector3(0, 0, 0));
-  const hosts = [];
-  for (let i = 0; i < 14; i++) { // hosts spread on a loose shell around the switch
-    const a = i / 14 * Math.PI * 2, y = Math.sin(i * 2.3) * 1.5;
-    hosts.push(node(.22, C.soft, new THREE.Vector3(Math.cos(a) * 3.4, y, Math.sin(a) * 3.4)));
-  }
-  const attacker = node(.32, C.ink, new THREE.Vector3(-2.4, 2.1, 1.6));
-  const lineGeo = pts => new THREE.BufferGeometry().setFromPoints(pts);
-  const linkMat = new THREE.LineBasicMaterial({ color: C.line });
-  for (const h of hosts) world.add(new THREE.Line(lineGeo([hub.position, h.position]), linkMat));
-  world.add(new THREE.Line(lineGeo([hub.position, attacker.position]), linkMat));
-
-  // Packets travel along edges: benign ones host <-> switch, probes attacker -> host.
-  const packets = [];
-  const packetGeo = new THREE.SphereGeometry(.09, 10, 8);
-  const send = (from, to, color, speed) => { const m = new THREE.Mesh(packetGeo, mat(color)); world.add(m); packets.push({ m, from: from.clone(), to: to.clone(), t: 0, speed }); };
-  const probes = [];
-  const probe = h => {
-    send(attacker.position, h.position, C.accent, 2.2);
-    const l = new THREE.Line(lineGeo([attacker.position, h.position]), new THREE.LineBasicMaterial({ color: C.accent, transparent: true, opacity: .85 }));
-    world.add(l); probes.push(l);
-  };
-
-  let w = 0, h = 0;
-  function size() {
-    const r = canvas.getBoundingClientRect(); if (r.width === w && r.height === h) return;
-    w = r.width; h = r.height;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
-  }
-
-  // Drag to turn; otherwise it turns slowly by itself.
-  let rotY = .4, rotX = 0, vel = .12, drag = null;
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
-  canvas.addEventListener('pointermove', e => { if (!drag) return; rotY = drag.ry + (e.clientX - drag.x) * .01; rotX = Math.max(-.6, Math.min(.6, drag.rx + (e.clientY - drag.y) * .006)); if (reduced) draw(); });
-  const endDrag = () => { drag = null; canvas.style.cursor = ''; };
-  canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', endDrag);
-
-  function clearScan() { for (const l of probes) world.remove(l); probes.length = 0; attacker.material.color.setHex(C.ink); alertEl.classList.remove('on'); statusEl.textContent = ''; setCount(0); }
-  function alarm() { attacker.material.color.setHex(C.accent); alertEl.classList.add('on'); statusEl.textContent = 'High severity PortScan alert raised by the port-scan rule.'; }
-  const targets = () => hosts.flatMap((hh, i) => [hh, hh]).sort(() => Math.random() - .5); // two ports per host
-  function runScan() {
-    if (scanning) return;
-    clearScan();
-    if (reduced) { targets().slice(0, NEED).forEach(probe); for (const p of packets) world.remove(p.m); packets.length = 0; setCount(NEED); alarm(); runBtn.firstChild.textContent = 'Run it again '; draw(); return; }
-    scanning = true; runBtn.setAttribute('aria-disabled', 'true'); runBtn.firstChild.textContent = 'Scanning ';
-    const list = targets(); let i = 0;
-    const tick = () => {
-      if (i >= list.length) { scanning = false; runBtn.removeAttribute('aria-disabled'); runBtn.firstChild.textContent = 'Run it again '; return; }
-      probe(list[i]); i++; setCount(i); if (i === NEED) alarm();
-      setTimeout(tick, 150);
-    };
-    tick();
-  }
-  runBtn.addEventListener('click', runScan);
-
-  let last = 0, raf = 0, visible = false, benign = 0;
-  function draw() { size(); world.rotation.set(rotX, rotY, 0); renderer.render(scene, camera); }
-  function frame(now) {
-    raf = requestAnimationFrame(frame);
-    const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-    if (!drag) rotY += vel * dt;
-    benign += dt; if (benign > .35) { benign = 0; const hh = hosts[Math.random() * hosts.length | 0]; Math.random() < .5 ? send(hh.position, hub.position, C.ink, .9) : send(hub.position, hh.position, C.ink, .9); }
-    for (let k = packets.length - 1; k >= 0; k--) {
-      const p = packets[k]; p.t += dt * p.speed / p.from.distanceTo(p.to) * 3;
-      if (p.t >= 1) { world.remove(p.m); packets.splice(k, 1); continue; }
-      p.m.position.lerpVectors(p.from, p.to, p.t);
-    }
-    draw();
-  }
-  const start = () => { if (!raf && visible && !document.hidden && !reduced) { last = 0; raf = requestAnimationFrame(frame); } };
-  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  let autoRan = false;
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting; visible ? start() : stop();
-    if (visible && !autoRan && e.intersectionRatio > .5) { autoRan = true; setTimeout(runScan, 700); }
-  }, { threshold: [0, .55] }).observe(canvas);
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  addEventListener('resize', () => { w = 0; draw(); });
-  draw();
-}
-// three.js is ~118 KB, so fetch it only when the graph is about to scroll into view. If it fails, net() falls back.
-new IntersectionObserver(([e], io) => {
-  if (!e.isIntersecting) return;
-  io.disconnect();
-  const s = document.createElement('script');
-  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-  s.onload = s.onerror = net;
-  document.head.append(s);
-}, { rootMargin: '800px 0px' }).observe($('#net'));
-
-// ---- GNN results chart. Numbers from the team's final poster (test sets). ----
-(function f1() {
-  const DATA = {
-    unsw: { note: 'GNN bars: 3-seed means', cap: "UNSW-NB15 test set, 475,000 flows. Giving the classifier each flow's own features lifted macro F1 from 0.282 to 0.511; tree models still lead on naming the attack type.",
-      rows: [['E-GraphSAGE (published)', .282, .874, 1], ['E-GraphSAGE (ours)', .511, .953, 1], ['Random Forest', .614, .953, 0], ['XGBoost', .651, .955, 0], ['MLP', .524, .926, 0]] },
-    cic: { note: 'All bars: 3-seed means', cap: 'CIC-IDS2018 episode split, test set of 4,475,000 flows. The attention GNN ties Random Forest within seed noise; the baselines trained on 300,000 to 500,000 flows, the GNN on all 13.3 million.',
-      rows: [['E-GraphSAGE', .651, .939, 1], ['E-GraphSAGE + attention', .672, .931, 1], ['Random Forest', .666, .962, 0], ['XGBoost', .639, .956, 0], ['MLP', .624, .953, 0]] },
-  };
-  const list = $('#f1-rows'), tip = $('#f1-tip'), box = list.closest('.f1'), tabs = $$('.f1 .tab');
-  const rows = DATA.unsw.rows.map(() => {
-    const li = document.createElement('li'); li.className = 'f1-row'; li.tabIndex = 0;
-    li.innerHTML = '<span class="f1-name"></span><span class="f1-track"><span class="f1-bar"></span></span><span class="f1-val"></span><span class="sr"></span>';
-    list.append(li); return li;
-  });
-  let cur;
-  function show(key) {
-    cur = DATA[key];
-    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.set === key)));
-    $('#f1-note').textContent = cur.note; $('#f1-cap').textContent = cur.cap;
-    cur.rows.forEach(([name, macro, bin, gnn], i) => {
-      const li = rows[i]; li.classList.toggle('gnn', !!gnn);
-      li.children[0].textContent = name; li.children[1].firstChild.style.setProperty('--v', macro);
-      li.children[2].textContent = macro.toFixed(3); li.children[3].textContent = `, binary F1 ${bin.toFixed(3)}`;
-    });
-  }
-  function tipFor(li) {
-    const [name, macro, bin] = cur.rows[rows.indexOf(li)];
-    tip.textContent = `${name}: macro F1 ${macro.toFixed(3)} · binary F1 ${bin.toFixed(3)}`; tip.hidden = false;
-    const b = box.getBoundingClientRect(), r = li.getBoundingClientRect();
-    tip.style.top = (r.top - b.top - tip.offsetHeight - 4) + 'px';
-    tip.style.left = Math.max(8, Math.min(r.left - b.left + 12, b.width - tip.offsetWidth - 8)) + 'px';
-  }
-  rows.forEach(li => {
-    li.addEventListener('pointerenter', () => tipFor(li)); li.addEventListener('focus', () => tipFor(li));
-    li.addEventListener('pointerleave', () => { tip.hidden = true; }); li.addEventListener('blur', () => { tip.hidden = true; });
-  });
-  tabs.forEach(t => t.addEventListener('click', () => { tip.hidden = true; show(t.dataset.set); }));
-  show('unsw');
-})();
-
-// ---- Ward Downtime: four real screens from the app, one at a time. ----
-(function ward() {
-  const SHOTS = {
-    'board-offline': { w: 1180, h: 820, alt: 'Ward board on a tablet that is offline: an overview of how full the ward is, free beds, what needs attention and recent activity, then bed tiles with confirmed patients, an admit to bed 6 not sent yet, a conflict on bed 4, and task and note counts', cap: 'A tablet that has lost the network keeps working. The admit to bed 6 is saved on the tablet and marked Not sent until the ward server confirms it; bed 4 was admitted on two offline tablets, so it waits for the charge nurse.' },
-    'bed-sheet': { w: 468, h: 697, alt: 'Bed side panel on the Tasks tab with an overdue task, a second task, and a Notes tab', cap: 'The bed sheet: tasks and shift handoff notes for one bed, with an overdue task flagged. Free text refuses anything shaped like a patient identifier.' },
-    'resolve-conflict': { w: 1180, h: 820, alt: 'Dialog confirming which patient stays in bed 4; the other moves to Unplaced', cap: 'Two admits into one bed are never silently overwritten. The charge nurse keeps one patient in bed 4 and the other moves to Unplaced; the losing event stays in the log.' },
-    'my-changes': { w: 1180, h: 820, alt: 'My changes screen listing a pending admit, with the option to save unsynced changes to an encrypted file', cap: 'Changes this tablet has not yet had confirmed, with the option to save them to an encrypted file if the outage runs long.' },
-  };
-  const img = $('#ward-img'), cap = $('#ward-cap'), tabs = $$('#ward .tab');
-  tabs.forEach(t => t.addEventListener('click', () => {
-    const s = SHOTS[t.dataset.shot];
-    tabs.forEach(b => b.setAttribute('aria-pressed', String(b === t)));
-    img.src = `assets/ward/${t.dataset.shot}.png`; img.width = s.w; img.height = s.h; img.alt = s.alt; cap.textContent = s.cap;
-  }));
-})();
-
 // ---- Scroll choreography (GSAP). Skipped for reduced motion or if the CDN is unreachable, so all content stays visible. ----
 if (window.gsap && window.ScrollTrigger && !reduced) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: 'expo.out', duration: 1.1 }); // one easing family everywhere, so motion feels like one hand
-
-  // Pins first: a pin adds scroll space, and triggers below it only measure that space if it already exists.
-  const mm = gsap.matchMedia();
-  mm.add({ desk: '(min-width: 900px)', tall: '(min-width: 900px) and (min-height: 820px)', mob: '(max-width: 899px)' }, c => {
-    // DiffMate: on desktop the section holds while the review plays under your scroll; on a phone it plays once.
-    const dm = gsap.timeline({ defaults: { ease: 'power2.out', duration: .6 }, scrollTrigger: c.conditions.tall
-      ? { trigger: '#diffmate', start: 'center center', end: '+=60%', pin: true, scrub: .8 }
-      : { trigger: '#diffmate [data-ui]', start: 'top 78%', once: true } });
-    dm.from('#diffmate pre:not(.trace) .add', { opacity: 0, x: -14, stagger: .12 })
-      .from('#diffmate .review', { opacity: 0, y: 26 })
-      .from('#diffmate .trace .ln', { opacity: 0, stagger: .15 });
-    // The campus photo stays beside the timeline while you read it (desktop only).
-    if (c.conditions.desk) ScrollTrigger.create({ trigger: '.campus', start: 'top 96px', endTrigger: '.tl', end: 'bottom bottom', pin: true, pinSpacing: false });
-  });
 
   // Hero: the name rises out of its own baseline, then the rest settles in.
   const name = $('#name'), text = name.textContent;
@@ -773,11 +808,11 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
 
   // Numbers count up once, from 0 to the real value already in the HTML.
   $$('[data-count]').forEach(el => {
-    const end = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, suf = el.dataset.suffix || '', o = { v: 0 };
+    const o = { v: 0 };
     el.insertAdjacentHTML('afterend', `<span class="sr">${el.textContent}</span>`); el.setAttribute('aria-hidden', 'true');
-    el.textContent = (0).toFixed(dec) + suf;
-    gsap.to(o, { v: end, duration: 1.8, scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-      onUpdate: () => { el.textContent = o.v.toFixed(dec) + suf; } });
+    el.textContent = 0;
+    gsap.to(o, { v: +el.dataset.count, duration: 1.8, scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      onUpdate: () => { el.textContent = Math.round(o.v); } });
   });
 
   // Headings rise word by word from a mask.
@@ -786,7 +821,7 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
     gsap.from(h.querySelectorAll('span > span'), { yPercent: 108, stagger: .06, scrollTrigger: { trigger: h, start: 'top 94%', once: true } });
   });
   // Section parts arrive in reading order: batch keeps siblings that enter together on one stagger.
-  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .case-copy > *, #net, #mailguard figure, #ward figure, #gnn figure, .timeline li, .skills > div, .cta > :not(.cta-img)', {
+  ScrollTrigger.batch('.stats > div, .about .lead, .about .body, .about .actions, .sec-head p, .timeline li, .skills > div, .cta > :not(.cta-img)', {
     start: 'top 90%', once: true,
     onEnter: els => gsap.from(els, { opacity: 0, y: 32, stagger: .07, overwrite: true }),
   });
@@ -795,10 +830,17 @@ if (window.gsap && window.ScrollTrigger && !reduced) {
     scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 45%', scrub: true } }));
   gsap.fromTo('.cta-img', { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.from('.foot .name', { yPercent: 45, opacity: 0, duration: 1.4, scrollTrigger: { trigger: '.foot', start: 'top 95%', once: true } });
-  gsap.from('.tl-fill', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+  gsap.from('.tl-fill', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 95%', scrub: true } });
 
+  document.fonts.ready.then(() => ScrollTrigger.refresh()); // trigger positions depend on web-font metrics
 
-  document.fonts.ready.then(() => ScrollTrigger.refresh()); // pin positions depend on web-font metrics
+  // A link to a section (index.html#work): the refreshes above cut the browser's smooth scroll short, so finish the jump, unless the visitor has already moved.
+  let arriving = performance.getEntriesByType('navigation')[0]?.type === 'navigate' && location.hash.length > 1;
+  ['wheel', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { arriving = false; }, { once: true, passive: true, capture: true }));
+  const loaded = new Promise(done => document.readyState === 'complete' ? done() : addEventListener('load', done));
+  Promise.all([loaded, document.fonts.ready]).then(() => setTimeout(() => { // a moment later: Chrome adds the rest of the cancelled scroll in the next frame
+    if (arriving) document.getElementById(location.hash.slice(1))?.closest('main > section')?.scrollIntoView({ behavior: 'instant' });
+  }, 100));
 }
 </script>
 </body>
