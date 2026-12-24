@@ -32,6 +32,7 @@
     --lead: clamp(1.375rem, 1.15rem + .8vw, 1.875rem);
     --head: clamp(3rem, 1.6rem + 5vw, 6rem);
     --gutter: clamp(24px, 7vw, 96px);
+    --page: 1920px; /* widest the content gets: it fills any screen up to 1920px */
     --clear: max(88px, 4.6em); /* clears the fixed header: 88px, and more when text is enlarged */
   }
   * { box-sizing: border-box; }
@@ -46,7 +47,7 @@
   [id] { scroll-margin-top: var(--clear); }
   #work { scroll-margin-top: 0; } /* its own top padding clears the header */
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+  .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
   .lead { font-size: var(--lead); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
 
   /* Buttons: one flat, fully round shape. Solid ink by default, orange for the main action, white on photos. */
@@ -68,7 +69,7 @@
   .link:hover { text-decoration-color: var(--accent); color: #fff; }
 
   /* Nav: a plain bar. */
-  .top { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))); transition: background-color .3s; }
+  .top { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))); transition: background-color .3s; }
   .top.solid { background: var(--bg); }
   .top .mark { font: 800 1.6rem/1 var(--display); text-transform: uppercase; text-decoration: none; }
   .top nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px); }
@@ -81,7 +82,7 @@
   .portrait { position: absolute; z-index: -1; inset: -10% 0 10% 0; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 52% 30%; }
   .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 38%, rgba(10, 10, 11, .6) 60%, var(--bg) 94%); } /* taste-skill-ignore: neutral scrim over the photo */
-  .hero-grid { max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 var(--gutter); }
+  .hero-grid { max-width: var(--page); width: 100%; margin: 0 auto; padding: 0 var(--gutter); }
   .hero h1 { text-shadow: 0 4px 28px rgba(0, 0, 0, .45); font-size: clamp(min(4.4rem, 22vw), 10.5vw, 10.5rem); line-height: .82; letter-spacing: -.01em; }
   .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .04em; }
   .hero h1 .c { display: inline-block; }
@@ -114,7 +115,7 @@
 
   /* Work: a wheel of six projects on the left edge (an arc on top on phones), the open project beside it.
      Everything for the wheel sits under .js, so without JavaScript the projects are plain, stacked sections. */
-  #work { --title: clamp(30px, 2.6vw, 44px); position: relative; padding: var(--clear) max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))) 56px; }
+  #work { --title: clamp(30px, 2.6vw, 44px); position: relative; padding: var(--clear) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 56px; }
   #work > h2 { font-size: var(--title); line-height: 1; }
   .more { margin-top: 32px; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
   .more .link { color: var(--ink); }
@@ -753,7 +754,7 @@
   <section class="close" id="contact" aria-labelledby="h-contact">
     <div class="wrap">
       <div class="cta">
-        <img class="cta-img" src="me-contact.jpg" srcset="me-contact-800.jpg 800w, me-contact-1600.jpg 1600w, me-contact.jpg 2400w" sizes="(max-width: 899px) 90vw, 1200px" alt="" width="2400" height="1384" loading="lazy">
+        <img class="cta-img" src="me-contact.jpg" srcset="me-contact-800.jpg 800w, me-contact-1600.jpg 1600w, me-contact.jpg 2400w" sizes="(max-width: 899px) 90vw, min(90vw, 1800px)" alt="" width="2400" height="1384" loading="lazy">
         <h2 id="h-contact">Open to <span style="white-space:nowrap">full-time</span> roles</h2>
         <p>I graduate in May 2027 and I'm looking for a full-time software engineering role. Email is the fastest way to reach me.</p>
         <a class="email" href="mailto:vighneshnair@vt.edu">vighneshnair@vt.edu</a>
