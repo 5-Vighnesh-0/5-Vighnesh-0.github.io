@@ -113,7 +113,7 @@
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 2.2rem; }
   .caption { margin-top: 12px; font-size: var(--small); color: var(--ink-soft); }
 
-  /* Work: a wheel of six projects on the left edge (an arc on top on phones), the open project beside it.
+  /* Work: a wheel of projects on the left edge (an arc on top on phones), the open project beside it.
      Everything for the wheel sits under .js, so without JavaScript the projects are plain, stacked sections. */
   #work { --title: clamp(30px, 2.6vw, 44px); position: relative; padding: var(--clear) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 56px; }
   #work > h2 { font-size: var(--title); line-height: 1; }
@@ -386,7 +386,7 @@
 
   <section id="work" aria-labelledby="h-work">
     <h2 id="h-work">Work</h2>
-    <!-- The wheel: hidden until the script below runs. Without JavaScript the six projects are simply stacked. -->
+    <!-- The wheel: hidden until the script below runs. Without JavaScript the projects are simply stacked. -->
     <div class="dial" id="dial">
       <svg viewBox="-100 -100 200 200" aria-hidden="true"><g><circle r="100"/><circle r="55"/><path id="ticks"/><path id="spokes"/></g></svg>
       <div id="ring" role="tablist" aria-label="Projects" aria-orientation="vertical">
@@ -396,6 +396,7 @@
         <button type="button" role="tab" id="tab-ward" aria-controls="ward" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">04</span><span class="nm">Ward Downtime Board</span></button>
         <button type="button" role="tab" id="tab-gnn" aria-controls="gnn" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">05</span><span class="nm">GNN intrusion detection</span></button>
         <button type="button" role="tab" id="tab-mcpguard" aria-controls="mcpguard" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">06</span><span class="nm">MCP Guard</span></button>
+        <button type="button" role="tab" id="tab-bandcheck" aria-controls="bandcheck" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">07</span><span class="nm">Bandcheck</span></button>
       </div>
       <div class="hub">
         <button type="button" id="prev" aria-label="Previous project">↑</button>
@@ -505,10 +506,25 @@
       <div class="res"><span class="num">48<sup>/80</sup></span><p>attacks caught in the benchmark, with 0 false positives on 500 benign tool calls and every miss listed</p></div>
       <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/mcp-guard">Source code <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mcp-guard/blob/main/bench/RESULTS.md">Benchmark results</a></div>
     </section>
+
+    <section class="proj" id="bandcheck" aria-labelledby="h-bandcheck">
+      <h3 id="h-bandcheck">Bandcheck</h3>
+      <p class="lead">Checks whether an iOS or Android app asks for the store age signal.</p>
+      <figure>
+        <a class="frame" href="assets/projects/bandcheck-home.jpg"><span class="sr">Open full size: </span><img src="assets/projects/bandcheck-home.jpg" alt="Bandcheck's home page: the headline Does your app ask how old its users are? beside a phone with three wristbands wrapped round it, marked Under 13, 13 to 15 and 16 to 17, and a fourth, 18+, still open above them" width="1200" height="750" loading="lazy"></a>
+        <figcaption class="caption">The live site. Four bands, one per age group, wrap round the phone as you scroll, drawn in plain WebGL.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>California expects apps to request that signal from 1 January 2027. Bandcheck reads a project's source and lists what is missing or out of date, with the file and line where there is one. The website reads files in the browser and never uploads them, and the same engine runs in a terminal or CI. You record a decision for each age band and download a dated record. Not legal advice.</p>
+        <p class="stack"><b>Stack</b> JavaScript, Node.js, HTML, CSS. No dependencies, no build step.</p>
+      </div>
+      <div class="res"><span class="num">32</span><p>automated tests, passing on Node 20 and 24 in CI; also tried on real open-source apps</p></div>
+      <div class="links"><a class="pill hot" href="https://bandcheck-roan.vercel.app">Live site <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/bandcheck">Source code</a></div>
+    </section>
     <p class="more">More projects: <a class="link" href="https://github.com/5-Vighnesh-0/saarthi-app">Saarthi</a>, a Bengaluru transit PWA. <a class="link" href="https://github.com/5-Vighnesh-0/collab-db">Collab DB</a>, a local-network collaborative database.</p>
   </section>
 <script>
-{ // The Work wheel and the GNN chart. This runs before the GSAP files load, so a slow CDN never leaves all six projects open.
+{ // The Work wheel and the GNN chart. This runs before the GSAP files load, so a slow CDN never leaves every project open.
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const work = $('#work'), dial = $('#dial'), svg = $('#dial svg'), ring = $('#ring'), ptr = $('#ptr');
   const tabs = $$('#ring [role="tab"]'), panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
@@ -533,7 +549,7 @@
   orient();
   panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = 0; });
 
-  // One number holds the wheel's position, in projects. `aim` is where the current turn ends; it is not wrapped, so a turn can cross 6 to 1.
+  // One number holds the wheel's position, in projects. `aim` is where the current turn ends; it is not wrapped, so a turn can cross from last to first.
   let pos = 0, aim = 0, cur = -1, notch = 0, raf = 0, hashTimer = 0;
   let from = null, idle = 0; // where a mouse-wheel turn began, and the timer that ends it
   function paint() {
