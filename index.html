@@ -113,7 +113,7 @@
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 2.2rem; }
   .caption { margin-top: 12px; font-size: var(--small); color: var(--ink-soft); }
 
-  /* Work: a wheel of six projects on the left edge (an arc on top on phones), the open project beside it.
+  /* Work: a wheel of projects on the left edge (an arc on top on phones), the open project beside it.
      Everything for the wheel sits under .js, so without JavaScript the projects are plain, stacked sections. */
   #work { --title: clamp(30px, 2.6vw, 44px); position: relative; padding: var(--clear) max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 56px; }
   #work > h2 { font-size: var(--title); line-height: 1; }
@@ -386,7 +386,7 @@
 
   <section id="work" aria-labelledby="h-work">
     <h2 id="h-work">Work</h2>
-    <!-- The wheel: hidden until the script below runs. Without JavaScript the six projects are simply stacked. -->
+    <!-- The wheel: hidden until the script below runs. Without JavaScript the projects are simply stacked. -->
     <div class="dial" id="dial">
       <svg viewBox="-100 -100 200 200" aria-hidden="true"><g><circle r="100"/><circle r="55"/><path id="ticks"/><path id="spokes"/></g></svg>
       <div id="ring" role="tablist" aria-label="Projects" aria-orientation="vertical">
@@ -396,6 +396,7 @@
         <button type="button" role="tab" id="tab-ward" aria-controls="ward" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">04</span><span class="nm">Ward Downtime Board</span></button>
         <button type="button" role="tab" id="tab-gnn" aria-controls="gnn" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">05</span><span class="nm">GNN intrusion detection</span></button>
         <button type="button" role="tab" id="tab-mcpguard" aria-controls="mcpguard" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">06</span><span class="nm">MCP Guard</span></button>
+        <button type="button" role="tab" id="tab-monthproof" aria-controls="monthproof" aria-selected="false" tabindex="-1"><span class="mk" aria-hidden="true">07</span><span class="nm">Monthproof</span></button>
       </div>
       <div class="hub">
         <button type="button" id="prev" aria-label="Previous project">↑</button>
@@ -505,10 +506,25 @@
       <div class="res"><span class="num">48<sup>/80</sup></span><p>attacks caught in the benchmark, with 0 false positives on 500 benign tool calls and every miss listed</p></div>
       <div class="links"><a class="pill" href="https://github.com/5-Vighnesh-0/mcp-guard">Source code <i class="up" aria-hidden="true">↗</i></a><a class="link" href="https://github.com/5-Vighnesh-0/mcp-guard/blob/main/bench/RESULTS.md">Benchmark results</a></div>
     </section>
+
+    <section class="proj" id="monthproof" aria-labelledby="h-monthproof">
+      <h3 id="h-monthproof">Monthproof</h3>
+      <p class="lead">Finds the month a client forgot to send, in a year of bank statement PDFs.</p>
+      <figure>
+        <a class="frame" href="assets/projects/monthproof-missing.jpg"><span class="sr">Open full size: </span><img src="assets/projects/monthproof-missing.jpg" alt="Monthproof's result for a year of statements: the headline 1 missing period, then Harborline Bank with a card for each month, all ticked except March, which is outlined in red and marked missing, and a card account with one ticked statement" width="1200" height="750" loading="lazy"></a>
+        <figcaption class="caption">The live site reading made-up statements, with March left out.</figcaption>
+      </figure>
+      <div class="txt">
+        <p>A free beta for bookkeepers. Drop in a client's bank and card statements and it shows which months are missing, repeated or don't tie to the next one. It exports an Excel workbook, a QuickBooks CSV per account, a printable report and a message asking the client for what's missing. Everything runs in the browser, so statements are never uploaded. It can't read scans.</p>
+        <p class="stack"><b>Stack</b> TypeScript, Vite, pdf.js. No framework, no backend.</p>
+      </div>
+      <div class="res"><span class="num">148</span><p>unit tests and 22 browser tests in CI; tried on generated statements and a few published samples, not yet on a broad set of real ones</p></div>
+      <div class="links"><a class="pill hot" href="https://monthproof.vercel.app">Live site <i class="up" aria-hidden="true">↗</i></a></div>
+    </section>
     <p class="more">More projects: <a class="link" href="https://github.com/5-Vighnesh-0/saarthi-app">Saarthi</a>, a Bengaluru transit PWA. <a class="link" href="https://github.com/5-Vighnesh-0/collab-db">Collab DB</a>, a local-network collaborative database.</p>
   </section>
 <script>
-{ // The Work wheel and the GNN chart. This runs before the GSAP files load, so a slow CDN never leaves all six projects open.
+{ // The Work wheel and the GNN chart. This runs before the GSAP files load, so a slow CDN never leaves every project open.
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const work = $('#work'), dial = $('#dial'), svg = $('#dial svg'), ring = $('#ring'), ptr = $('#ptr');
   const tabs = $$('#ring [role="tab"]'), panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
@@ -533,7 +549,7 @@
   orient();
   panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = 0; });
 
-  // One number holds the wheel's position, in projects. `aim` is where the current turn ends; it is not wrapped, so a turn can cross 6 to 1.
+  // One number holds the wheel's position, in projects. `aim` is where the current turn ends; it is not wrapped, so a turn can cross from last to first.
   let pos = 0, aim = 0, cur = -1, notch = 0, raf = 0, hashTimer = 0;
   let from = null, idle = 0; // where a mouse-wheel turn began, and the timer that ends it
   function paint() {
